@@ -1,0 +1,1860 @@
+﻿#target photoshop
+#targetengine "AfficheExpressPalette"
+/*
+  ============================================================
+   AFFICHE EXPRESS  v2.0  -  palette d'affiches pour Photoshop
+   Sans IA, 100% script (ExtendScript).  Photoshop 2022+ / Windows
+  ============================================================
+   NOUVEAUTES v2.0
+   - Palette flottante PERSISTANTE (reste ouverte pendant que tu travailles)
+   - Onglet MAGIQUE : rend une affiche image editable (texte reconnu par
+     le moteur OCR de Windows, fond nettoye, sujet detoure)
+   - Onglet RETOUCHE : detourage, flou de fond, beaute X a XXXL, lumiere,
+     color guides, yeux / dents / sourcils / cheveux / make-up
+
+   INSTALLATION
+   - Test rapide : Fichier > Scripts > Parcourir... puis choisir ce fichier
+   - Permanent : copier AfficheExpress.jsx dans
+       C:\Program Files\Adobe\Adobe Photoshop 2022\Presets\Scripts
+     puis redemarrer Photoshop (menu Fichier > Scripts).
+   - Relancer le script alors que la palette est ouverte la remet au premier plan.
+
+   REGLAGES RAPIDES (si l'interface s'affiche mal) :
+   - DARK = false          -> theme clair classique
+   - CUSTOM_DRAW = false   -> boutons natifs (sans dessin personnalise)
+  ============================================================
+*/
+app.bringToFront();
+
+(function () {
+
+var G = $.global;
+try {
+    if (G.AfficheExpressWin && G.AfficheExpressWin.visible) { G.AfficheExpressWin.show(); G.AfficheExpressWin.active = true; return; }
+} catch (e0) { G.AfficheExpressWin = null; }
+
+var VERSION = "2.0";
+var DARK = true;
+var CUSTOM_DRAW = true;
+
+// ---------------------------------------------------------------
+//  THEME
+// ---------------------------------------------------------------
+var C_BG     = DARK ? [0.07, 0.08, 0.10, 1] : [0.93, 0.93, 0.93, 1];
+var C_TXT    = DARK ? [0.90, 0.92, 0.95, 1] : [0.10, 0.10, 0.10, 1];
+var C_DIM    = DARK ? [0.55, 0.59, 0.65, 1] : [0.35, 0.35, 0.35, 1];
+var C_ACC    = DARK ? [0.10, 0.95, 0.45, 1] : [0.00, 0.55, 0.25, 1];
+var C_ACC_DK = DARK ? [0.04, 0.30, 0.17, 1] : [0.80, 0.95, 0.85, 1];
+var C_TABOFF = DARK ? [0.15, 0.16, 0.19, 1] : [0.82, 0.82, 0.82, 1];
+var C_BTN    = DARK ? [0.17, 0.18, 0.21, 1] : [0.88, 0.88, 0.88, 1];
+
+// ---------------------------------------------------------------
+//  DONNEES
+// ---------------------------------------------------------------
+var PALETTE = [
+    ["Blanc", "FFFFFF"], ["Noir", "0A0A0A"], ["Or", "FFB800"], ["Jaune", "FFE600"],
+    ["Orange", "FF6A00"], ["Rouge", "E10600"], ["Rose", "FF2D95"], ["Violet", "8A2BE2"],
+    ["Bleu roi", "1E4DFF"], ["Cyan", "00D4FF"], ["Vert néon", "19FF6B"], ["Vert", "1FA855"],
+    ["Gris", "8A8F98"], ["Bleu nuit", "0B1B3A"], ["Bordeaux", "5A0F1E"], ["Perso (hex)", "CUSTOM"]
+];
+
+var SIZES = [
+    ["Story / Statut WhatsApp  1080x1920", 1080, 1920, 72],
+    ["Instagram portrait 4:5  1080x1350", 1080, 1350, 72],
+    ["Carré Instagram  1080x1080", 1080, 1080, 72],
+    ["Paysage Facebook  1200x630", 1200, 630, 72],
+    ["A4 portrait  2480x3508 (300 dpi)", 2480, 3508, 300],
+    ["A3 portrait  3508x4961 (300 dpi)", 3508, 4961, 300],
+    ["A5 portrait  1748x2480 (300 dpi)", 1748, 2480, 300],
+    ["Perso (L x H ci-dessous)", 0, 0, 72]
+];
+
+// type de fond : 0 uni, 1 lineaire vertical, 2 lineaire horizontal, 3 radial centre, 4 radial haut
+var KITS = [
+    { n: "Soirée Or",      type: 3, a: "3A2600", b: "060606", title: "FFC21A", accent: "FFB800", text: "FFFFFF", orb: "FFB800", fx: "3d",     rays: false, bokeh: true,  vig: true },
+    { n: "Néon Club",      type: 3, a: "2A0E5E", b: "05050F", title: "FFFFFF", accent: "00D4FF", text: "E8F7FF", orb: "FF2D95", fx: "neon",   rays: false, bokeh: true,  vig: true },
+    { n: "Culte / Église", type: 4, a: "24408F", b: "060B22", title: "FFFFFF", accent: "F5D76E", text: "DCE6FF", orb: "FFF2B0", fx: "shadow", rays: true,  bokeh: false, vig: true },
+    { n: "Promo Rouge",    type: 1, a: "E10600", b: "2B0000", title: "FFFFFF", accent: "FFD400", text: "FFFFFF", orb: "FF8A00", fx: "3d",     rays: true,  bokeh: false, vig: true },
+    { n: "Concert Violet", type: 3, a: "6A22C4", b: "0A0214", title: "FFE0FF", accent: "FF2D95", text: "F2D9FF", orb: "B24BFF", fx: "neon",   rays: false, bokeh: true,  vig: true },
+    { n: "Nature Vert",    type: 1, a: "0F6B45", b: "020F0A", title: "C8FFB0", accent: "19FF6B", text: "EAFFF0", orb: "19FF6B", fx: "glow",   rays: false, bokeh: true,  vig: true },
+    { n: "Business Bleu",  type: 3, a: "FFFFFF", b: "BFD3FF", title: "0B1B3A", accent: "1E4DFF", text: "0B1B3A", orb: "FFFFFF", fx: "shadow", rays: false, bokeh: false, vig: false }
+];
+
+var SHAPES = ["Cercle", "Étoile", "Hexagone", "Losange", "Rectangle"];
+var STK_POS = ["Haut droite", "Haut gauche", "Bas droite", "Bas gauche", "Centre"];
+var STK_XY = [[0.80, 0.13], [0.20, 0.13], [0.80, 0.62], [0.20, 0.62], [0.50, 0.50]];
+var BNR_POS = ["Haut (8%)", "Centre-haut (40%)", "Centre-bas (62%)", "Bas (88%)"];
+var BNR_Y = [0.08, 0.40, 0.62, 0.88];
+var ORB_POS = ["Centre", "Haut", "Bas", "Gauche", "Droite", "Haut gauche", "Haut droite"];
+var ORB_XY = [[0.5, 0.5], [0.5, 0.2], [0.5, 0.85], [0.15, 0.5], [0.85, 0.5], [0.2, 0.2], [0.8, 0.2]];
+var BG_TYPES = ["Uni (couleur A)", "Dégradé vertical (A en haut)", "Dégradé horizontal (A à gauche)", "Radial centre (A au centre)", "Radial haut (A en haut)"];
+var ANGLES = ["Bas droite", "Bas gauche", "Haut droite", "Haut gauche"];
+var EXP_FMT = ["PNG", "JPG"];
+var EXP_W = [["Taille d'origine", 0], ["1080 px de large", 1080], ["1280 px de large", 1280], ["1500 px de large", 1500], ["1920 px de large", 1920], ["2480 px de large", 2480]];
+
+// blocs de texte : y = position verticale (fraction de la hauteur), sz = taille (fraction de la base)
+var TB = {
+    title: { label: "Titre",      key: "txtTitle", y: 0.20, sz: 0.115, maxW: 0.92, tr: 20 },
+    sub:   { label: "Sous-titre", key: "txtSub",   y: 0.31, sz: 0.048, maxW: 0.86, tr: 40 },
+    date:  { label: "Date",       key: "txtDate",  y: 0.74, sz: 0.060, maxW: 0.90, tr: 20 },
+    lieu:  { label: "Lieu",       key: "txtLieu",  y: 0.82, sz: 0.046, maxW: 0.90, tr: 20 },
+    foot:  { label: "Bas de page", key: "txtFoot", y: 0.94, sz: 0.030, maxW: 0.92, tr: 20 },
+    free:  { label: "Texte libre", key: "txtFree", y: 0.50, sz: 0.080, maxW: 0.90, tr: 20 }
+};
+
+var FONT_CANDS = ["Impact", "Arial-Black", "Bahnschrift", "SegoeUI-Black", "SegoeUI-Bold", "SegoeUI-Semibold",
+    "SegoeUI", "Arial-BoldMT", "ArialMT", "ArialNarrow-Bold", "Georgia-Bold", "Verdana-Bold", "Tahoma-Bold",
+    "TrebuchetMS-Bold", "ComicSansMS-Bold", "Cambria-Bold", "Calibri-Bold", "Rockwell-Bold", "Haettenschweiler",
+    "AgencyFB-Bold", "BernardMT-Condensed", "Stencil", "TimesNewRomanPS-BoldMT", "CourierNewPS-BoldMT", "Consolas-Bold"];
+
+var STYLE_KEYS = ["fontT", "fontB", "colT", "colX", "caps", "fxCol", "fxSize", "fxDist", "fxOpa", "fxDepth", "fxAngle",
+    "fxSh", "fxGl", "fxSt", "bgType", "bgA", "bgB", "kit", "size"];
+
+// ---------------------------------------------------------------
+//  ETAT (sauvegarde dans un fichier de config)
+// ---------------------------------------------------------------
+function makeDefaults() {
+    return {
+        tab: 0, status: "", winX: null, winY: null,
+        txtTitle: "SOIRÉE DE GALA", txtSub: "Une nuit inoubliable", txtDate: "Samedi 20 décembre • 20H",
+        txtLieu: "Hôtel Le Palace", txtFoot: "Réservations : 00 00 00 00", txtFree: "TEXTE",
+        kit: 0, size: 0, cw: "1080", ch: "1350",
+        fontT: "", fontB: "", colT: 2, colX: 0, caps: true, customHex: "FF2D95", customFonts: [],
+        fxCol: 2, fxSize: 20, fxDist: 8, fxOpa: 75, fxDepth: 20, fxAngle: 0, fxSh: true, fxGl: false, fxSt: false,
+        orbPos: 0, orbSize: 60,
+        bgType: 3, bgA: 13, bgB: 1, rayN: 16,
+        bnrTxt: "ENTRÉE LIBRE", bnrPos: 3, bnrCol: 2, bnrTxtCol: 1,
+        stkShape: 0, stkPos: 0, stkTxt: "-50%", stkCol: 5, stkTxtCol: 0,
+        frmCol: 2, frmW: 6,
+        imgShape: 0, imgSize: 60,
+        expFmt: 0, expW: 0, expQ: 90, expDir: "",
+        favName: "Mon style", favSel: -1, favs: [],
+        mgLang: "", mgErase: true, mgSubject: true, mgFill: false, mgPad: 6, mgTxt: "",
+        rtBlur: 14, rtSkin: 1, rtLight: 2, rtCol: 0, rtColOpa: 12, rtMkCol: 6, rtMkOpa: 35
+    };
+}
+var STATE = makeDefaults();
+var CTRL = {};
+var ACTION = null;
+var win = null;
+var pages = [];
+var tabBtns = [];
+var statusCtl = null;
+
+var CFG_DIR = new Folder(Folder.userData + "/AfficheExpress");
+var CFG_FILE = new File(CFG_DIR + "/config.json");
+
+function loadCfg() {
+    try {
+        if (CFG_FILE.exists) {
+            CFG_FILE.encoding = "UTF-8";
+            CFG_FILE.open("r");
+            var s = CFG_FILE.read();
+            CFG_FILE.close();
+            var o = eval(s);
+            if (o && typeof o == "object") return o;
+        }
+    } catch (e) {}
+    return null;
+}
+function saveCfg() {
+    try {
+        if (!CFG_DIR.exists) CFG_DIR.create();
+        CFG_FILE.encoding = "UTF-8";
+        CFG_FILE.open("w");
+        CFG_FILE.write("(" + STATE.toSource() + ")");
+        CFG_FILE.close();
+    } catch (e) {}
+}
+
+// ---------------------------------------------------------------
+//  OUTILS
+// ---------------------------------------------------------------
+function cTID(s) { return charIDToTypeID(s); }
+function trim(s) { return String(s).replace(/^\s+|\s+$/g, ""); }
+function px(n) { return new UnitValue(n, "px"); }
+function u(v) { return (typeof v == "number") ? v : v.as("px"); }
+function clampInt(v, lo, hi) { v = parseInt(v, 10); if (isNaN(v)) v = lo; return Math.max(lo, Math.min(hi, v)); }
+function hex2rgb(h) {
+    h = String(h).replace("#", "");
+    if (h.length == 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);
+    var n = parseInt(h, 16);
+    if (isNaN(n) || h.length != 6) n = 0xFFFFFF;
+    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+}
+function rgb2color(a) { var c = new SolidColor(); c.rgb.red = a[0]; c.rgb.green = a[1]; c.rgb.blue = a[2]; return c; }
+function mix(a, b, t) {
+    return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];
+}
+function palHex(i) {
+    var p = PALETTE[i];
+    if (!p) return "FFFFFF";
+    if (p[1] == "CUSTOM") return STATE.customHex || "FFFFFF";
+    return p[1];
+}
+function palRGB(i) { return hex2rgb(palHex(i)); }
+function baseOf(W, H) { return Math.min(W, H * 0.8); }
+function docW(doc) { return u(doc.width); }
+function docH(doc) { return u(doc.height); }
+function layerW(l) { var b = l.bounds; return u(b[2]) - u(b[0]); }
+
+function prepText(s, wrap) {
+    s = s.replace(/\s*\|\s*/g, "\r");
+    if (wrap && s.indexOf("\r") < 0 && s.length > 18) {
+        var mid = Math.floor(s.length / 2), best = -1, i;
+        for (i = 0; i < s.length; i++) {
+            if (s.charAt(i) == " ") {
+                if (best < 0 || Math.abs(i - mid) < Math.abs(best - mid)) best = i;
+            }
+        }
+        if (best > 0) s = s.substring(0, best) + "\r" + s.substring(best + 1);
+    }
+    return s;
+}
+
+// ---------------------------------------------------------------
+//  POLICES
+// ---------------------------------------------------------------
+var FONTS = [];
+var FONTMAP = {};
+function loadFonts() {
+    try {
+        var n = app.fonts.length, i;
+        for (i = 0; i < n; i++) {
+            var f = app.fonts[i];
+            FONTS.push({ n: f.name, p: f.postScriptName });
+            FONTMAP[f.postScriptName] = f.name;
+        }
+        FONTS.sort(function (a, b) {
+            var x = a.n.toLowerCase(), y = b.n.toLowerCase();
+            return x < y ? -1 : (x > y ? 1 : 0);
+        });
+    } catch (e) {}
+}
+function fontList() {
+    var out = [], seen = {}, i, p;
+    for (i = 0; i < FONT_CANDS.length; i++) {
+        p = FONT_CANDS[i];
+        if (FONTMAP[p] && !seen[p]) { out.push({ l: FONTMAP[p], p: p }); seen[p] = 1; }
+    }
+    for (i = 0; i < STATE.customFonts.length; i++) {
+        p = STATE.customFonts[i].p;
+        if (!seen[p]) { out.push({ l: STATE.customFonts[i].l, p: p }); seen[p] = 1; }
+    }
+    if (out.length == 0) out.push({ l: "Arial Gras (défaut)", p: "Arial-BoldMT" });
+    return out;
+}
+function firstInstalled(list, fallback) {
+    var i;
+    for (i = 0; i < list.length; i++) { if (FONTMAP[list[i]]) return list[i]; }
+    return fallback;
+}
+function initFontDefaults() {
+    if (!STATE.fontT) STATE.fontT = firstInstalled(["Impact", "Arial-Black", "Bahnschrift", "SegoeUI-Black", "Arial-BoldMT"], "Arial-BoldMT");
+    if (!STATE.fontB) STATE.fontB = firstInstalled(["SegoeUI-Semibold", "SegoeUI-Bold", "Arial-BoldMT", "ArialMT"], "Arial-BoldMT");
+}
+function pickFont() {
+    if (FONTS.length == 0) { alert("Impossible de lister les polices installées."); return null; }
+    var w = new Window("dialog", "Choisir une police");
+    w.orientation = "column"; w.alignChildren = "fill";
+    var e = w.add("edittext", undefined, ""); e.preferredSize.width = 360;
+    var lb = w.add("listbox", undefined, []); lb.preferredSize = [360, 300];
+    w.add("statictext", undefined, "Tape pour filtrer. Double-clic pour choisir.");
+    var shown = [];
+    function fill() {
+        lb.removeAll(); shown = [];
+        var q = e.text.toLowerCase(), i;
+        for (i = 0; i < FONTS.length && shown.length < 400; i++) {
+            if (q == "" || FONTS[i].n.toLowerCase().indexOf(q) >= 0) { shown.push(FONTS[i]); lb.add("item", FONTS[i].n); }
+        }
+        if (lb.items.length) lb.selection = 0;
+    }
+    e.onChanging = fill;
+    fill();
+    lb.onDoubleClick = function () { w.close(1); };
+    var g = w.add("group"); g.alignment = "right";
+    g.add("button", undefined, "Choisir", { name: "ok" });
+    g.add("button", undefined, "Annuler", { name: "cancel" });
+    if (w.show() == 1 && lb.selection) return shown[lb.selection.index];
+    return null;
+}
+
+// ---------------------------------------------------------------
+//  PRIMITIVES PHOTOSHOP : formes, texte, styles
+// ---------------------------------------------------------------
+function ellipsePts(cx, cy, rx, ry, n) {
+    var a = [], i, t;
+    for (i = 0; i < n; i++) { t = 2 * Math.PI * i / n; a.push([cx + rx * Math.cos(t), cy + ry * Math.sin(t)]); }
+    return a;
+}
+function starPts(cx, cy, r, n) {
+    var a = [], i, t, rr;
+    for (i = 0; i < n * 2; i++) {
+        t = -Math.PI / 2 + Math.PI * i / n;
+        rr = (i % 2 == 0) ? r : r * 0.45;
+        a.push([cx + rr * Math.cos(t), cy + rr * Math.sin(t)]);
+    }
+    return a;
+}
+function polyPts(cx, cy, r, n) {
+    var a = [], i, t;
+    for (i = 0; i < n; i++) { t = -Math.PI / 2 + 2 * Math.PI * i / n; a.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); }
+    return a;
+}
+function rectPts(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }
+
+function shapePts(kind, cx, cy, rx, ry) {
+    if (kind == 0) return ellipsePts(cx, cy, rx, ry, 96);
+    if (kind == 1) return starPts(cx, cy, rx * 1.1, 5);
+    if (kind == 2) return polyPts(cx, cy, rx, 6);
+    if (kind == 3) return polyPts(cx, cy, rx * 1.1, 4);
+    return rectPts(cx - rx * 1.2, cy - ry * 0.75, cx + rx * 1.2, cy + ry * 0.75);
+}
+
+function makeShape(doc, kind, cx, cy, r, rgb, name) {
+    doc.selection.select(shapePts(kind, cx, cy, r, r));
+    var l = doc.artLayers.add();
+    l.name = name;
+    doc.selection.fill(rgb2color(rgb));
+    doc.selection.deselect();
+    return l;
+}
+
+function sendToBottom(doc, l) {
+    try {
+        var last = doc.layers[doc.layers.length - 1];
+        try { l.move(last, ElementPlacement.PLACEAFTER); }
+        catch (e1) { l.move(last, ElementPlacement.PLACEBEFORE); }
+    } catch (e2) {}
+}
+
+function addText(doc, content, o) {
+    var W = docW(doc), H = docH(doc);
+    var cx = (o.cx != null) ? o.cx : W / 2;
+    var l = doc.artLayers.add();
+    l.kind = LayerKind.TEXT;
+    l.name = o.name;
+    var t = l.textItem;
+    t.kind = TextType.POINTTEXT;
+    t.contents = content;
+    if (o.font) { try { t.font = o.font; } catch (e1) {} }
+    t.size = px(o.size);
+    t.color = rgb2color(o.rgb);
+    t.justification = Justification.CENTER;
+    try { t.capitalization = o.caps ? TextCase.ALLCAPS : TextCase.NORMAL; } catch (e2) {}
+    if (o.tracking != null) { try { t.tracking = o.tracking; } catch (e3) {} }
+    t.position = [px(cx), px(o.y)];
+    var maxW = o.maxWpx ? o.maxWpx : W * (o.maxW || 0.9);
+    var sz = o.size, g = 0;
+    while (layerW(l) > maxW && g < 60) { sz = sz * 0.94; t.size = px(sz); g++; }
+    var b = l.bounds;
+    var bx = (u(b[0]) + u(b[2])) / 2, by = (u(b[1]) + u(b[3])) / 2;
+    l.translate(px(cx - bx), px(o.y - by));
+    return l;
+}
+
+function addBlock(doc, kind, over) {
+    over = over || {};
+    var d = TB[kind];
+    var W = docW(doc), H = docH(doc), base = baseOf(W, H);
+    var raw = trim(STATE[d.key]);
+    if (raw === "") throw new Error("Le champ « " + d.label + " » est vide.");
+    var big = (kind == "title" || kind == "free");
+    var txt = prepText(raw, kind == "title" || kind == "sub");
+    var rgb = over.rgb ? over.rgb : palRGB(kind == "title" ? STATE.colT : STATE.colX);
+    return addText(doc, txt, {
+        name: d.label, size: base * d.sz, y: H * (over.y != null ? over.y : d.y), rgb: rgb,
+        font: big ? STATE.fontT : STATE.fontB, caps: big ? !!STATE.caps : false, maxW: d.maxW, tracking: d.tr
+    });
+}
+
+// ---- styles de calque (Action Manager) ----
+function colorDesc(rgb) {
+    var c = new ActionDescriptor();
+    c.putDouble(cTID("Rd  "), rgb[0]);
+    c.putDouble(cTID("Grn "), rgb[1]);
+    c.putDouble(cTID("Bl  "), rgb[2]);
+    return c;
+}
+function applyStyle(o) {
+    var d = new ActionDescriptor();
+    var r = new ActionReference();
+    r.putProperty(cTID("Prpr"), cTID("Lefx"));
+    r.putEnumerated(cTID("Lyr "), cTID("Ordn"), cTID("Trgt"));
+    d.putReference(cTID("null"), r);
+    var fx = new ActionDescriptor();
+    fx.putUnitDouble(cTID("Scl "), cTID("#Prc"), 100);
+    if (o.shadow) {
+        var s = new ActionDescriptor();
+        s.putBoolean(cTID("enab"), true);
+        s.putEnumerated(cTID("Md  "), cTID("BlnM"), cTID("Mltp"));
+        s.putObject(cTID("Clr "), cTID("RGBC"), colorDesc(o.shadow.rgb));
+        s.putUnitDouble(cTID("Opct"), cTID("#Prc"), o.shadow.op);
+        s.putBoolean(cTID("uglg"), false);
+        s.putUnitDouble(cTID("lagl"), cTID("#Ang"), 120);
+        s.putUnitDouble(cTID("Dstn"), cTID("#Pxl"), o.shadow.dist);
+        s.putUnitDouble(cTID("Ckmt"), cTID("#Pxl"), 0);
+        s.putUnitDouble(cTID("blur"), cTID("#Pxl"), o.shadow.blur);
+        s.putUnitDouble(cTID("Nose"), cTID("#Prc"), 0);
+        s.putBoolean(cTID("AntA"), false);
+        fx.putObject(cTID("DrSh"), cTID("DrSh"), s);
+    }
+    if (o.glow) {
+        var g = new ActionDescriptor();
+        g.putBoolean(cTID("enab"), true);
+        g.putEnumerated(cTID("Md  "), cTID("BlnM"), cTID("Scrn"));
+        g.putObject(cTID("Clr "), cTID("RGBC"), colorDesc(o.glow.rgb));
+        g.putUnitDouble(cTID("Opct"), cTID("#Prc"), o.glow.op);
+        g.putEnumerated(cTID("GlwT"), cTID("BETE"), cTID("SfBL"));
+        g.putUnitDouble(cTID("Ckmt"), cTID("#Pxl"), 0);
+        g.putUnitDouble(cTID("blur"), cTID("#Pxl"), o.glow.size);
+        g.putUnitDouble(cTID("Nose"), cTID("#Prc"), 0);
+        g.putUnitDouble(cTID("ShdN"), cTID("#Prc"), 0);
+        g.putBoolean(cTID("AntA"), false);
+        fx.putObject(cTID("OrGl"), cTID("OrGl"), g);
+    }
+    if (o.stroke) {
+        var st = new ActionDescriptor();
+        st.putBoolean(cTID("enab"), true);
+        st.putEnumerated(cTID("Styl"), cTID("FStl"), cTID("OutF"));
+        st.putEnumerated(cTID("PntT"), cTID("FrFl"), cTID("SClr"));
+        st.putEnumerated(cTID("Md  "), cTID("BlnM"), cTID("Nrml"));
+        st.putUnitDouble(cTID("Opct"), cTID("#Prc"), 100);
+        st.putUnitDouble(cTID("Sz  "), cTID("#Pxl"), o.stroke.size);
+        st.putObject(cTID("Clr "), cTID("RGBC"), colorDesc(o.stroke.rgb));
+        fx.putObject(cTID("FrFX"), cTID("FrFX"), st);
+    }
+    d.putObject(cTID("T   "), cTID("Lefx"), fx);
+    executeAction(cTID("setd"), d, DialogModes.NO);
+}
+function clearStyle() {
+    var d = new ActionDescriptor();
+    var r = new ActionReference();
+    r.putProperty(cTID("Prpr"), cTID("Lefx"));
+    r.putEnumerated(cTID("Lyr "), cTID("Ordn"), cTID("Trgt"));
+    d.putReference(cTID("null"), r);
+    executeAction(cTID("Dlt "), d, DialogModes.NO);
+}
+
+// ---- texte 3D par extrusion (copies decalees) ----
+function extrude(doc, layer, depth, dirIdx, rgbDark, withShadow) {
+    var dirs = [[1, 1], [-1, 1], [1, -1], [-1, -1]];
+    var dir = dirs[dirIdx] || dirs[0];
+    var copies = [], i, name = layer.name;
+    depth = Math.max(1, Math.round(depth));
+    for (i = depth; i >= 1; i--) {
+        var c = layer.duplicate();
+        c.name = name + " 3D " + i;
+        try { c.textItem.color = rgb2color(rgbDark); } catch (e1) {}
+        c.translate(px(dir[0] * i), px(dir[1] * i));
+        c.move(layer, ElementPlacement.PLACEAFTER);
+        copies.push(c);
+    }
+    if (withShadow && copies.length) {
+        try {
+            doc.activeLayer = copies[0];
+            applyStyle({ shadow: { rgb: [0, 0, 0], op: 65, dist: Math.round(depth * 0.6), blur: Math.round(depth * 0.9) } });
+        } catch (e2) {}
+    }
+    try {
+        var g = doc.layerSets.add();
+        g.name = name + " (3D)";
+        for (i = 0; i < copies.length; i++) copies[i].move(g, ElementPlacement.INSIDE);
+        layer.move(g, ElementPlacement.INSIDE);
+        doc.activeLayer = g;
+        return g;
+    } catch (e3) {}
+    return layer;
+}
+
+// ---------------------------------------------------------------
+//  FONDS, AMBIANCES
+// ---------------------------------------------------------------
+function buildBackground(doc, type, a, b) {
+    var W = docW(doc), H = docH(doc), N = 64, i, t;
+    var l = doc.artLayers.add();
+    l.name = "Fond";
+    doc.selection.selectAll();
+    doc.selection.fill(rgb2color(type >= 3 ? b : a));
+    doc.selection.deselect();
+    if (type == 0) { sendToBottom(doc, l); return l; }
+    if (type == 1) {
+        for (i = 0; i < N; i++) {
+            t = i / (N - 1);
+            doc.selection.select(rectPts(0, H * i / N, W, H * (i + 1) / N + 1));
+            doc.selection.fill(rgb2color(mix(a, b, t)));
+        }
+    } else if (type == 2) {
+        for (i = 0; i < N; i++) {
+            t = i / (N - 1);
+            doc.selection.select(rectPts(W * i / N, 0, W * (i + 1) / N + 1, H));
+            doc.selection.fill(rgb2color(mix(a, b, t)));
+        }
+    } else {
+        var cy = (type == 4) ? H * 0.28 : H * 0.5;
+        for (i = 0; i < N; i++) {
+            var s = 1 - i / N;
+            doc.selection.select(ellipsePts(W / 2, cy, W * 0.95 * s, H * 0.70 * s, 72));
+            doc.selection.fill(rgb2color(mix(a, b, s)));
+        }
+    }
+    doc.selection.deselect();
+    doc.activeLayer = l;
+    var rad = (type == 1) ? H / N : (type == 2 ? W / N : Math.min(W, H) * 0.7 / N);
+    try { l.applyGaussianBlur(Math.max(1, rad * 1.1)); } catch (e) {}
+    sendToBottom(doc, l);
+    return l;
+}
+
+function addRays(doc, rgb, n, opacity) {
+    var W = docW(doc), H = docH(doc);
+    var cx = W / 2, cy = H * 0.40, R = Math.sqrt(W * W + H * H) * 1.5, i;
+    var l = doc.artLayers.add();
+    l.name = "Rayons";
+    var col = rgb2color(rgb);
+    for (i = 0; i < n; i++) {
+        var a0 = 2 * Math.PI * (2 * i) / (2 * n), a1 = 2 * Math.PI * (2 * i + 1) / (2 * n);
+        doc.selection.select([[cx, cy], [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], [cx + R * Math.cos(a1), cy + R * Math.sin(a1)]]);
+        doc.selection.fill(col, ColorBlendMode.NORMAL, opacity, false);
+    }
+    doc.selection.deselect();
+    return l;
+}
+
+function addOrb(doc, rgb, fx, fy, sizePct) {
+    var W = docW(doc), H = docH(doc), base = baseOf(W, H);
+    var r = base * (sizePct / 100) * 0.55;
+    var cx = W * fx, cy = H * fy;
+    var l = doc.artLayers.add();
+    l.name = "Lueur";
+    doc.selection.select(ellipsePts(cx, cy, r, r, 72), SelectionType.REPLACE, r * 0.6, true);
+    doc.selection.fill(rgb2color(rgb));
+    doc.selection.select(ellipsePts(cx, cy, r * 0.35, r * 0.35, 48), SelectionType.REPLACE, r * 0.4, true);
+    doc.selection.fill(rgb2color(mix(rgb, [255, 255, 255], 0.7)));
+    doc.selection.deselect();
+    l.blendMode = BlendMode.SCREEN;
+    return l;
+}
+
+function addVignette(doc) {
+    var W = docW(doc), H = docH(doc);
+    var l = doc.artLayers.add();
+    l.name = "Vignette";
+    doc.selection.select(ellipsePts(W / 2, H / 2, W * 0.62, H * 0.62, 72), SelectionType.REPLACE, Math.min(W, H) * 0.25, true);
+    doc.selection.invert();
+    doc.selection.fill(rgb2color([0, 0, 0]));
+    doc.selection.deselect();
+    l.opacity = 70;
+    return l;
+}
+
+function addBokeh(doc, rgb) {
+    var W = docW(doc), H = docH(doc), base = baseOf(W, H), i;
+    var l = doc.artLayers.add();
+    l.name = "Bokeh";
+    for (i = 0; i < 36; i++) {
+        var r = base * (0.008 + Math.random() * 0.04);
+        var x = Math.random() * W, y = Math.random() * H;
+        var col = (i % 3 == 0) ? mix(rgb, [255, 255, 255], 0.6) : rgb;
+        doc.selection.select(ellipsePts(x, y, r, r, 36), SelectionType.REPLACE, r * 0.45, true);
+        doc.selection.fill(rgb2color(col), ColorBlendMode.NORMAL, 20 + Math.round(Math.random() * 50), false);
+    }
+    doc.selection.deselect();
+    l.blendMode = BlendMode.SCREEN;
+    return l;
+}
+
+function addBanner(doc, txt, yFrac, colRGB, txtRGB) {
+    var W = docW(doc), H = docH(doc), base = baseOf(W, H);
+    var h = Math.round(base * 0.085), y = H * yFrac;
+    doc.selection.select(rectPts(0, y - h / 2, W, y + h / 2));
+    var l = doc.artLayers.add();
+    l.name = "Bandeau";
+    doc.selection.fill(rgb2color(colRGB));
+    doc.selection.deselect();
+    addText(doc, txt, { name: "Texte bandeau", size: h * 0.5, y: y, rgb: txtRGB, font: STATE.fontT, caps: true, maxWpx: W * 0.9, tracking: 60 });
+    return l;
+}
+
+function placeFile(f) {
+    var d = new ActionDescriptor();
+    d.putPath(cTID("null"), f);
+    d.putEnumerated(cTID("FTcs"), cTID("QCSt"), cTID("Qcsa"));
+    var o = new ActionDescriptor();
+    o.putUnitDouble(cTID("Hrzn"), cTID("#Pxl"), 0);
+    o.putUnitDouble(cTID("Vrtc"), cTID("#Pxl"), 0);
+    d.putObject(cTID("Ofst"), cTID("Ofst"), o);
+    executeAction(cTID("Plc "), d, DialogModes.NO);
+    return app.activeDocument.activeLayer;
+}
+
+// ---------------------------------------------------------------
+//  EFFETS SUR UN TEXTE (utilise par les kits)
+// ---------------------------------------------------------------
+function applyFxKind(doc, l, kind, accent, titleRGB, base) {
+    var k = base / 1080;
+    doc.activeLayer = l;
+    if (kind == "3d") {
+        extrude(doc, l, Math.max(4, Math.round(base * 0.011)), 0, mix(titleRGB, [0, 0, 0], 0.65), true);
+    } else if (kind == "neon") {
+        try { l.textItem.color = rgb2color(mix(accent, [255, 255, 255], 0.75)); } catch (e) {}
+        applyStyle({
+            glow: { rgb: accent, op: 100, size: Math.round(30 * k) },
+            stroke: { rgb: accent, size: Math.max(1, Math.round(2 * k)) }
+        });
+    } else if (kind == "glow") {
+        applyStyle({ glow: { rgb: accent, op: 80, size: Math.round(26 * k) } });
+    } else {
+        applyStyle({ shadow: { rgb: [0, 0, 0], op: 70, dist: Math.max(2, Math.round(8 * k)), blur: Math.max(2, Math.round(10 * k)) } });
+    }
+}
+
+// ---------------------------------------------------------------
+//  EXPORT
+// ---------------------------------------------------------------
+function resolveExportDir(doc) {
+    var f = null;
+    if (trim(STATE.expDir) != "") f = new Folder(trim(STATE.expDir));
+    else { try { if (doc) f = doc.path; } catch (e) {} }
+    if (!f) f = new Folder(Folder.desktop + "/AfficheExpress");
+    if (!f.exists) f.create();
+    return f;
+}
+function exportOne(doc, fmt, w, q, folder) {
+    var W = docW(doc), H = docH(doc);
+    var tw = (w > 0) ? w : Math.round(W);
+    var th = Math.round(H * tw / W);
+    var base = String(doc.name).replace(/\.[^\.]+$/, "").replace(/[^\w\-\.]+/g, "_");
+    var ext = (fmt == 1) ? ".jpg" : ".png";
+    var file = new File(folder + "/" + base + (w > 0 ? "_" + tw + "px" : "") + ext);
+    var dup = doc.duplicate();
+    try {
+        try { if (dup.mode != DocumentMode.RGB) dup.changeMode(ChangeMode.RGB); } catch (e1) {}
+        try { dup.bitsPerChannel = BitsPerChannelType.EIGHT; } catch (e2) {}
+        if (tw != Math.round(W)) {
+            dup.resizeImage(px(tw), px(th), dup.resolution, (tw < W) ? ResampleMethod.BICUBICSHARPER : ResampleMethod.BICUBICSMOOTHER);
+        }
+        if (fmt == 1) {
+            dup.flatten();
+            var jo = new JPEGSaveOptions();
+            jo.quality = Math.max(1, Math.min(12, Math.round(q * 12 / 100)));
+            jo.embedColorProfile = true;
+            jo.formatOptions = FormatOptions.STANDARDBASELINE;
+            jo.matte = MatteType.NONE;
+            dup.saveAs(file, jo, true, Extension.LOWERCASE);
+        } else {
+            var po = new PNGSaveOptions();
+            po.compression = 6;
+            po.interlaced = false;
+            dup.saveAs(file, po, true, Extension.LOWERCASE);
+        }
+    } finally {
+        dup.close(SaveOptions.DONOTSAVECHANGES);
+        app.activeDocument = doc;
+    }
+    return file;
+}
+
+// ---------------------------------------------------------------
+//  ACTIONS (declenchees par les boutons)
+// ---------------------------------------------------------------
+function needDoc() {
+    if (app.documents.length == 0) throw new Error("Aucun document ouvert. Crée d'abord une affiche (onglet Affiche).");
+    return app.activeDocument;
+}
+function withDoc(label, fn) {
+    var doc = needDoc();
+    $.global.AE_JOB = function () { fn(doc); };
+    doc.suspendHistory(label, "AE_JOB()");
+}
+function createDoc() {
+    var s = SIZES[STATE.size], w = s[1], h = s[2], res = s[3];
+    if (!w) { w = clampInt(STATE.cw, 200, 12000); h = clampInt(STATE.ch, 200, 12000); res = 72; }
+    return app.documents.add(px(w), px(h), res, "Affiche", NewDocumentMode.RGB, DocumentFill.TRANSPARENT);
+}
+
+var ACTIONS = {};
+
+ACTIONS.newdoc = function () {
+    var d = createDoc();
+    STATE.status = "OK : document créé (" + Math.round(docW(d)) + " x " + Math.round(docH(d)) + " px).";
+};
+
+ACTIONS.poster = function () {
+    var kit = KITS[STATE.kit] || KITS[0];
+    var doc = createDoc();
+    var W = docW(doc), H = docH(doc), base = baseOf(W, H);
+    var cTitle = hex2rgb(kit.title), cAcc = hex2rgb(kit.accent), cTxt = hex2rgb(kit.text);
+    buildBackground(doc, kit.type, hex2rgb(kit.a), hex2rgb(kit.b));
+    if (kit.rays) addRays(doc, cAcc, 18, 10);
+    addOrb(doc, hex2rgb(kit.orb), 0.5, 0.26, 75);
+    if (kit.bokeh) addBokeh(doc, cAcc);
+    if (kit.vig) addVignette(doc);
+    var title = addBlock(doc, "title", { rgb: cTitle });
+    applyFxKind(doc, title, kit.fx, cAcc, cTitle, base);
+    addBlock(doc, "sub", { rgb: cTxt });
+    addBlock(doc, "date", { rgb: cAcc });
+    addBlock(doc, "lieu", { rgb: cTxt });
+    addBlock(doc, "foot", { rgb: mix(cTxt, hex2rgb(kit.a), 0.35) });
+    STATE.status = "OK : affiche « " + kit.n + " » générée.";
+};
+
+function defText(kind) {
+    ACTIONS[kind] = function () {
+        withDoc("Ajouter " + TB[kind].label, function (doc) { addBlock(doc, kind); });
+        STATE.status = "OK : « " + TB[kind].label + " » ajouté.";
+    };
+}
+defText("title"); defText("sub"); defText("date"); defText("lieu"); defText("foot"); defText("free");
+
+ACTIONS.free3d = function () {
+    withDoc("Texte 3D", function (doc) {
+        var base = baseOf(docW(doc), docH(doc));
+        var l = addBlock(doc, "free");
+        var col = palRGB(STATE.colT);
+        extrude(doc, l, STATE.fxDepth * base / 1080, STATE.fxAngle, mix(col, [0, 0, 0], 0.65), true);
+    });
+    STATE.status = "OK : texte 3D ajouté.";
+};
+
+ACTIONS.banner = function () {
+    var txt = prepText(trim(STATE.bnrTxt), false);
+    if (txt === "") throw new Error("Le texte du bandeau est vide.");
+    withDoc("Ajouter un bandeau", function (doc) {
+        addBanner(doc, txt, BNR_Y[STATE.bnrPos] || 0.62, palRGB(STATE.bnrCol), palRGB(STATE.bnrTxtCol));
+    });
+    STATE.status = "OK : bandeau ajouté.";
+};
+
+ACTIONS.sticker = function () {
+    withDoc("Ajouter un sticker", function (doc) {
+        var W = docW(doc), H = docH(doc), base = baseOf(W, H);
+        var xy = STK_XY[STATE.stkPos] || STK_XY[0];
+        var cx = W * xy[0], cy = H * xy[1], r = base * 0.13;
+        makeShape(doc, STATE.stkShape, cx, cy, r, palRGB(STATE.stkCol), "Sticker");
+        var txt = prepText(trim(STATE.stkTxt), false);
+        if (txt !== "") {
+            addText(doc, txt, { name: "Texte sticker", size: r * 0.55, y: cy, cx: cx, rgb: palRGB(STATE.stkTxtCol), font: STATE.fontT, caps: true, maxWpx: r * 1.5, tracking: 0 });
+        }
+    });
+    STATE.status = "OK : sticker ajouté.";
+};
+
+ACTIONS.frame = function () {
+    withDoc("Ajouter un cadre", function (doc) {
+        var W = docW(doc), H = docH(doc), base = baseOf(W, H);
+        var m = base * 0.035;
+        doc.selection.select(rectPts(m, m, W - m, H - m));
+        var l = doc.artLayers.add();
+        l.name = "Cadre";
+        doc.selection.stroke(rgb2color(palRGB(STATE.frmCol)), Math.max(1, Math.round(STATE.frmW * base / 1080)), StrokeLocation.CENTER, ColorBlendMode.NORMAL, 100, false);
+        doc.selection.deselect();
+    });
+    STATE.status = "OK : cadre ajouté.";
+};
+
+ACTIONS.imgshape = function () {
+    var doc = needDoc();
+    var f = File.openDialog("Choisir une image", "Images:*.jpg;*.jpeg;*.png;*.psd;*.tif;*.tiff;*.bmp");
+    if (!f) { STATE.status = "Annulé."; return; }
+    $.global.AE_JOB = function () {
+        var W = docW(doc), H = docH(doc), base = baseOf(W, H);
+        var r = base * STATE.imgSize / 200;
+        var shape = makeShape(doc, STATE.imgShape, W / 2, H / 2, r, [255, 255, 255], "Forme image");
+        var sb = shape.bounds;
+        var sw = u(sb[2]) - u(sb[0]), sh = u(sb[3]) - u(sb[1]);
+        var scx = (u(sb[0]) + u(sb[2])) / 2, scy = (u(sb[1]) + u(sb[3])) / 2;
+        doc.activeLayer = shape;
+        var img = placeFile(f);
+        var ib = img.bounds;
+        var iw = u(ib[2]) - u(ib[0]), ih = u(ib[3]) - u(ib[1]);
+        var sc = Math.max(sw / iw, sh / ih) * 100;
+        img.resize(sc, sc, AnchorPosition.MIDDLECENTER);
+        ib = img.bounds;
+        img.translate(px(scx - (u(ib[0]) + u(ib[2])) / 2), px(scy - (u(ib[1]) + u(ib[3])) / 2));
+        img.grouped = true;
+    };
+    doc.suspendHistory("Image dans une forme", "AE_JOB()");
+    STATE.status = "OK : image placée dans la forme.";
+};
+
+ACTIONS.importimg = function () {
+    var doc = needDoc();
+    var f = File.openDialog("Choisir une image à importer", "Images:*.jpg;*.jpeg;*.png;*.psd;*.tif;*.tiff;*.bmp");
+    if (!f) { STATE.status = "Annulé."; return; }
+    $.global.AE_JOB = function () { placeFile(f); };
+    doc.suspendHistory("Importer une image", "AE_JOB()");
+    STATE.status = "OK : image importée.";
+};
+
+// ---- effets sur le calque actif ----
+function fxParams(doc) {
+    var W = docW(doc), H = docH(doc), k = baseOf(W, H) / 1080;
+    return { k: k, S: Math.max(1, Math.round(STATE.fxSize * k)), D: Math.round(STATE.fxDist * k), O: STATE.fxOpa, rgb: palRGB(STATE.fxCol) };
+}
+ACTIONS.fxapply = function () {
+    if (!STATE.fxSh && !STATE.fxGl && !STATE.fxSt) throw new Error("Coche au moins un effet (ombre, lueur ou contour).");
+    withDoc("Effets de calque", function (doc) {
+        var p = fxParams(doc), o = {};
+        if (STATE.fxSh) o.shadow = { rgb: [0, 0, 0], op: p.O, dist: p.D, blur: p.S };
+        if (STATE.fxGl) o.glow = { rgb: p.rgb, op: p.O, size: p.S };
+        if (STATE.fxSt) o.stroke = { rgb: p.rgb, size: Math.max(1, Math.round(p.S * 0.25)) };
+        applyStyle(o);
+    });
+    STATE.status = "OK : effets appliqués au calque actif.";
+};
+ACTIONS.fxneon = function () {
+    withDoc("Effet néon", function (doc) {
+        var p = fxParams(doc), l = doc.activeLayer;
+        if (l.kind == LayerKind.TEXT) l.textItem.color = rgb2color(mix(p.rgb, [255, 255, 255], 0.75));
+        applyStyle({ glow: { rgb: p.rgb, op: 100, size: Math.round(p.S * 1.5) }, stroke: { rgb: p.rgb, size: Math.max(1, Math.round(p.k * 2)) } });
+    });
+    STATE.status = "OK : effet néon appliqué.";
+};
+ACTIONS.fxclear = function () {
+    withDoc("Retirer les effets", function (doc) { clearStyle(); });
+    STATE.status = "OK : effets retirés du calque actif.";
+};
+ACTIONS.fx3d = function () {
+    withDoc("Texte 3D", function (doc) {
+        var l = doc.activeLayer;
+        if (l.kind != LayerKind.TEXT) throw new Error("Sélectionne un calque de texte pour l'extruder.");
+        var base = baseOf(docW(doc), docH(doc));
+        var col = [255, 255, 255];
+        try { var c = l.textItem.color.rgb; col = [Math.round(c.red), Math.round(c.green), Math.round(c.blue)]; } catch (e) {}
+        extrude(doc, l, STATE.fxDepth * base / 1080, STATE.fxAngle, mix(col, [0, 0, 0], 0.65), true);
+    });
+    STATE.status = "OK : texte extrudé en 3D.";
+};
+
+// ---- ambiances ----
+ACTIONS.orb = function () {
+    withDoc("Orbe lumineux", function (doc) {
+        var xy = ORB_XY[STATE.orbPos] || ORB_XY[0];
+        addOrb(doc, palRGB(STATE.fxCol), xy[0], xy[1], STATE.orbSize);
+    });
+    STATE.status = "OK : orbe lumineux ajouté.";
+};
+ACTIONS.vignette = function () {
+    withDoc("Vignette", function (doc) { addVignette(doc); });
+    STATE.status = "OK : vignette ajoutée.";
+};
+ACTIONS.bokeh = function () {
+    withDoc("Bokeh", function (doc) { addBokeh(doc, palRGB(STATE.fxCol)); });
+    STATE.status = "OK : bokeh ajouté.";
+};
+
+// ---- fond ----
+ACTIONS.bg = function () {
+    withDoc("Fond", function (doc) { buildBackground(doc, STATE.bgType, palRGB(STATE.bgA), palRGB(STATE.bgB)); });
+    STATE.status = "OK : fond appliqué (placé sous tous les calques).";
+};
+ACTIONS.rays = function () {
+    withDoc("Rayons", function (doc) { addRays(doc, palRGB(STATE.bgA), STATE.rayN, 12); });
+    STATE.status = "OK : rayons ajoutés.";
+};
+
+// ---- export ----
+ACTIONS.doexport = function () {
+    var doc = needDoc();
+    var folder = resolveExportDir(doc);
+    var f = exportOne(doc, STATE.expFmt, EXP_W[STATE.expW][1], STATE.expQ, folder);
+    STATE.status = "OK : exporté -> " + f.fsName;
+};
+ACTIONS.pack = function () {
+    var doc = needDoc();
+    var folder = resolveExportDir(doc);
+    exportOne(doc, 0, 0, 90, folder);
+    exportOne(doc, 0, 1080, 90, folder);
+    exportOne(doc, 1, 1080, 90, folder);
+    STATE.status = "OK : pack de 3 fichiers exporté dans " + folder.fsName;
+};
+ACTIONS.opendir = function () {
+    var doc = (app.documents.length > 0) ? app.activeDocument : null;
+    var f = resolveExportDir(doc);
+    f.execute();
+    STATE.status = "Dossier ouvert : " + f.fsName;
+};
+
+// ---- polices ----
+function defPick(key) {
+    ACTIONS["pick" + key] = function () {
+        var f = pickFont();
+        if (!f) { STATE.status = "Annulé."; return; }
+        var i, found = false;
+        for (i = 0; i < STATE.customFonts.length; i++) { if (STATE.customFonts[i].p == f.p) found = true; }
+        if (!found) STATE.customFonts.push({ l: f.n, p: f.p });
+        STATE[key] = f.p;
+        STATE.status = "OK : police « " + f.n + " » sélectionnée.";
+    };
+}
+defPick("fontT"); defPick("fontB");
+
+// ---- favoris ----
+ACTIONS.favsave = function () {
+    var name = trim(STATE.favName);
+    if (name === "") throw new Error("Donne un nom à ton style.");
+    var v = {}, i;
+    for (i = 0; i < STYLE_KEYS.length; i++) v[STYLE_KEYS[i]] = STATE[STYLE_KEYS[i]];
+    STATE.favs.push({ n: name, v: v });
+    STATE.favSel = STATE.favs.length - 1;
+    STATE.status = "OK : style « " + name + " » enregistré.";
+};
+ACTIONS.favapply = function () {
+    var f = STATE.favs[STATE.favSel];
+    if (!f) throw new Error("Sélectionne un style dans la liste.");
+    var k;
+    for (k in f.v) STATE[k] = f.v[k];
+    STATE.status = "OK : style « " + f.n + " » appliqué.";
+};
+ACTIONS.favdel = function () {
+    var f = STATE.favs[STATE.favSel];
+    if (!f) throw new Error("Sélectionne un style dans la liste.");
+    STATE.favs.splice(STATE.favSel, 1);
+    STATE.favSel = -1;
+    STATE.status = "OK : style supprimé.";
+};
+ACTIONS.reset = function () {
+    if (!confirm("Réinitialiser tous les réglages et favoris ?")) { STATE.status = "Annulé."; return; }
+    var x = STATE.winX, y = STATE.winY;
+    STATE = makeDefaults();
+    STATE.winX = x; STATE.winY = y;
+    initFontDefaults();
+    STATE.status = "OK : réglages réinitialisés.";
+};
+
+// ---------------------------------------------------------------
+//  OUTILS COMMUNS SELECTION / MASQUE / REMPLISSAGE
+// ---------------------------------------------------------------
+function sTID(s) { return stringIDToTypeID(s); }
+function hasSelection(doc) {
+    try { var b = doc.selection.bounds; return (u(b[2]) - u(b[0])) > 0; } catch (e) { return false; }
+}
+function needSel(doc) {
+    if (!hasSelection(doc)) throw new Error("Sélectionne d'abord la zone (lasso ou sélection rapide), puis clique.");
+}
+function selBox(doc) {
+    var b = doc.selection.bounds;
+    return { x: u(b[0]), y: u(b[1]), w: u(b[2]) - u(b[0]), h: u(b[3]) - u(b[1]) };
+}
+function selectSubject() { executeAction(sTID("autoCutout"), new ActionDescriptor(), DialogModes.NO); }
+function layerMask(reveal) {
+    var x = new ActionDescriptor(), r = new ActionReference();
+    r.putClass(cTID("Chnl"));
+    x.putReference(cTID("Nw  "), r);
+    var q = new ActionReference();
+    q.putEnumerated(cTID("Chnl"), cTID("Chnl"), cTID("Msk "));
+    x.putReference(cTID("At  "), q);
+    x.putEnumerated(cTID("Usng"), cTID("UsrM"), reveal ? cTID("RvlS") : cTID("Hd  "));
+    executeAction(cTID("Mk  "), x, DialogModes.NO);
+}
+function contentAwareFill() {
+    var d = new ActionDescriptor();
+    d.putEnumerated(cTID("Usng"), cTID("FlCn"), sTID("contentAware"));
+    d.putUnitDouble(cTID("Opct"), cTID("#Prc"), 100);
+    d.putEnumerated(cTID("Md  "), cTID("BlnM"), cTID("Nrml"));
+    executeAction(cTID("Fl  "), d, DialogModes.NO);
+}
+function copyToLayer() { executeAction(cTID("CpTL"), undefined, DialogModes.NO); }
+function pixelLayer(doc) {
+    var l = doc.activeLayer;
+    if (l.typename == "LayerSet") throw new Error("Sélectionne un calque image (pas un groupe).");
+    if (l.kind == LayerKind.TEXT) throw new Error("Sélectionne un calque image (pas un calque de texte).");
+    return l;
+}
+
+// ---------------------------------------------------------------
+//  CALQUE MAGIQUE : image plate -> calques éditables
+// ---------------------------------------------------------------
+function sampleAt(doc, x, y) {
+    var W = docW(doc), H = docH(doc);
+    var cx = Math.max(0, Math.min(W - 1, x)), cy = Math.max(0, Math.min(H - 1, y));
+    var s = doc.colorSamplers.add([cx, cy]);
+    var c = s.color.rgb;
+    var out = [Math.round(c.red), Math.round(c.green), Math.round(c.blue)];
+    try { s.remove(); } catch (e) {}
+    return out;
+}
+function cdist(a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); }
+
+// estime la couleur du fond (autour de la boite) et la couleur du texte (point le plus different du fond)
+function sampleBox(doc, b) {
+    var pad = Math.max(3, Math.round(b.h * 0.12)), i, j;
+    var edge = [
+        [b.x - pad, b.y - pad], [b.x + b.w / 2, b.y - pad], [b.x + b.w + pad, b.y - pad],
+        [b.x - pad, b.y + b.h + pad], [b.x + b.w / 2, b.y + b.h + pad], [b.x + b.w + pad, b.y + b.h + pad],
+        [b.x - pad, b.y + b.h / 2], [b.x + b.w + pad, b.y + b.h / 2]
+    ];
+    var sr = 0, sg = 0, sb = 0, c;
+    for (i = 0; i < edge.length; i++) {
+        c = sampleAt(doc, edge[i][0], edge[i][1]);
+        sr += c[0]; sg += c[1]; sb += c[2];
+    }
+    var bg = [Math.round(sr / edge.length), Math.round(sg / edge.length), Math.round(sb / edge.length)];
+    var best = bg, bestD = -1, d;
+    for (i = 0; i < 6; i++) {
+        for (j = 0; j < 3; j++) {
+            c = sampleAt(doc, b.x + b.w * (i + 0.5) / 6, b.y + b.h * (j + 0.5) / 3);
+            d = cdist(c, bg);
+            if (d > bestD) { bestD = d; best = c; }
+        }
+    }
+    if (bestD < 45) {
+        var lum = (bg[0] * 299 + bg[1] * 587 + bg[2] * 114) / 1000;
+        best = (lum > 128) ? [10, 10, 10] : [250, 250, 250];
+    }
+    return { fg: best, bg: bg };
+}
+
+// cree un calque de texte editable dont la largeur colle a la boite d'origine
+function addTextFit(doc, txt, box, rgb, font) {
+    var l = doc.artLayers.add();
+    l.kind = LayerKind.TEXT;
+    l.name = "Texte : " + txt.substr(0, 24);
+    var t = l.textItem;
+    t.kind = TextType.POINTTEXT;
+    t.contents = txt;
+    if (font) { try { t.font = font; } catch (e1) {} }
+    t.justification = Justification.CENTER;
+    t.color = rgb2color(rgb);
+    var sz = Math.max(6, box.h * 0.9);
+    t.size = px(sz);
+    t.position = [px(box.x + box.w / 2), px(box.y + box.h * 0.8)];
+    var i, w, f;
+    for (i = 0; i < 2; i++) {
+        w = layerW(l);
+        if (w < 1) break;
+        f = box.w / w;
+        if (f > 0.98 && f < 1.02) break;
+        f = Math.max(0.3, Math.min(4, f));
+        sz = sz * f;
+        t.size = px(sz);
+    }
+    var b = l.bounds;
+    l.translate(px(box.x + box.w / 2 - (u(b[0]) + u(b[2])) / 2), px(box.y + box.h / 2 - (u(b[1]) + u(b[3])) / 2));
+    return l;
+}
+
+// efface les boites de texte du calque (remplissage selon le contenu, sinon couleur unie)
+function eraseBoxes(doc, layer, boxes) {
+    doc.activeLayer = layer;
+    var i, b, pad, pts;
+    for (i = 0; i < boxes.length; i++) {
+        b = boxes[i];
+        pad = Math.max(STATE.mgPad, Math.round(b.h * 0.12));
+        pts = rectPts(b.x - pad, b.y - pad, b.x + b.w + pad, b.y + b.h + pad);
+        doc.selection.select(pts, (i == 0) ? SelectionType.REPLACE : SelectionType.EXTEND, 0, false);
+    }
+    try {
+        contentAwareFill();
+    } catch (e) {
+        for (i = 0; i < boxes.length; i++) {
+            b = boxes[i];
+            pad = Math.max(STATE.mgPad, Math.round(b.h * 0.12));
+            doc.selection.select(rectPts(b.x - pad, b.y - pad, b.x + b.w + pad, b.y + b.h + pad));
+            doc.selection.fill(rgb2color(b.bg));
+        }
+    }
+    doc.selection.deselect();
+}
+
+// reconnaissance de texte Windows (hors ligne) via PowerShell
+function psOcrScript(inP, outP, logP, lang) {
+    function q(s) { return String(s).replace(/'/g, "''"); }
+    var L = [];
+    L.push("$ErrorActionPreference = 'Stop'");
+    L.push("try {");
+    L.push("Add-Type -AssemblyName System.Runtime.WindowsRuntime");
+    L.push("$null = [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]");
+    L.push("$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]");
+    L.push("$null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics, ContentType = WindowsRuntime]");
+    L.push("$null = [Windows.Globalization.Language, Windows.Globalization, ContentType = WindowsRuntime]");
+    L.push("$asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters().Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]");
+    L.push("function Await($op, $type) { $t = $asTaskGeneric.MakeGenericMethod($type).Invoke($null, @($op)); $t.Wait(-1) | Out-Null; $t.Result }");
+    L.push("$file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync('" + q(inP) + "')) ([Windows.Storage.StorageFile])");
+    L.push("$stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])");
+    L.push("$decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])");
+    L.push("$bmp = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])");
+    L.push("$engine = $null");
+    if (lang) {
+        L.push("try { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('" + q(lang) + "')) } catch { }");
+    }
+    L.push("if (-not $engine) { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages() }");
+    L.push("if (-not $engine) { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('en-US')) }");
+    L.push("if (-not $engine) { throw 'Aucun moteur OCR Windows disponible (ajoute une langue dans Parametres > Heure et langue)' }");
+    L.push("$res = Await ($engine.RecognizeAsync($bmp)) ([Windows.Media.Ocr.OcrResult])");
+    L.push("$out = @()");
+    L.push("foreach ($line in $res.Lines) {");
+    L.push("  $x1 = [double]::MaxValue; $y1 = [double]::MaxValue; $x2 = 0; $y2 = 0");
+    L.push("  foreach ($w in $line.Words) { $r = $w.BoundingRect; if ($r.X -lt $x1) { $x1 = $r.X }; if ($r.Y -lt $y1) { $y1 = $r.Y }; if (($r.X + $r.Width) -gt $x2) { $x2 = $r.X + $r.Width }; if (($r.Y + $r.Height) -gt $y2) { $y2 = $r.Y + $r.Height } }");
+    L.push("  $out += ([string][int][math]::Round($x1) + [char]9 + [string][int][math]::Round($y1) + [char]9 + [string][int][math]::Round($x2 - $x1) + [char]9 + [string][int][math]::Round($y2 - $y1) + [char]9 + $line.Text)");
+    L.push("}");
+    L.push("[System.IO.File]::WriteAllLines('" + q(outP) + "', [string[]]$out, (New-Object System.Text.UTF8Encoding($false)))");
+    L.push("} catch {");
+    L.push("  [System.IO.File]::WriteAllText('" + q(logP) + "', ($_ | Out-String))");
+    L.push("}");
+    return L.join("\r\n");
+}
+
+function runOCR(doc) {
+    var tmp = Folder.temp, scale = 1, W = docW(doc), H = docH(doc), i;
+    var png = new File(tmp + "/ae_ocr_in.png"), outF = new File(tmp + "/ae_ocr_out.txt");
+    var flag = new File(tmp + "/ae_ocr_done.flag"), logF = new File(tmp + "/ae_ocr_log.txt");
+    var ps = new File(tmp + "/ae_ocr.ps1"), bat = new File(tmp + "/ae_ocr.bat");
+    var old = [png, outF, flag, logF];
+    for (i = 0; i < old.length; i++) { try { if (old[i].exists) old[i].remove(); } catch (e0) {} }
+
+    // 1) export d'une copie aplatie du document
+    var dup = doc.duplicate();
+    try {
+        dup.flatten();
+        if (W < 1400) { scale = 2; dup.resizeImage(px(W * 2), px(H * 2), dup.resolution, ResampleMethod.BICUBICSMOOTHER); }
+        try { if (dup.mode != DocumentMode.RGB) dup.changeMode(ChangeMode.RGB); } catch (e1) {}
+        try { dup.bitsPerChannel = BitsPerChannelType.EIGHT; } catch (e2) {}
+        dup.saveAs(png, new PNGSaveOptions(), true, Extension.LOWERCASE);
+    } finally {
+        dup.close(SaveOptions.DONOTSAVECHANGES);
+        app.activeDocument = doc;
+    }
+
+    // 2) script PowerShell + lanceur .bat
+    ps.encoding = "UTF-8"; ps.open("w"); ps.write(psOcrScript(png.fsName, outF.fsName, logF.fsName, trim(STATE.mgLang))); ps.close();
+    bat.encoding = "BINARY"; bat.open("w");
+    bat.write("@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File \"" + ps.fsName + "\"\r\necho done> \"" + flag.fsName + "\"\r\n");
+    bat.close();
+    if (!bat.execute()) throw new Error("Impossible de lancer PowerShell depuis Photoshop. Utilise le mode manuel.");
+
+    // 3) attente du resultat (120 s max)
+    var t0 = new Date().getTime();
+    while (!flag.exists && (new Date().getTime() - t0) < 120000) { $.sleep(300); }
+    if (!flag.exists) throw new Error("Délai dépassé pour la reconnaissance de texte.");
+    $.sleep(200);
+
+    // 4) lecture
+    var txt = "";
+    if (outF.exists) { outF.encoding = "UTF-8"; outF.open("r"); txt = outF.read(); outF.close(); }
+    txt = String(txt).replace(/^\uFEFF/, "");
+    var items = [], lines = txt.split(/\r?\n/), p;
+    for (i = 0; i < lines.length; i++) {
+        if (trim(lines[i]) === "") continue;
+        p = lines[i].split("\t");
+        if (p.length < 5) continue;
+        var it = { x: parseInt(p[0], 10) / scale, y: parseInt(p[1], 10) / scale, w: parseInt(p[2], 10) / scale, h: parseInt(p[3], 10) / scale, txt: trim(p.slice(4).join(" ")) };
+        if (isNaN(it.x) || isNaN(it.w) || it.w < 4 || it.h < 4 || it.txt === "") continue;
+        items.push(it);
+    }
+    if (items.length == 0 && logF.exists) {
+        logF.open("r"); var lg = logF.read(); logF.close();
+        throw new Error("Reconnaissance de texte impossible : " + String(lg).replace(/\s+/g, " ").substr(0, 220));
+    }
+    items.sort(function (a, b) { return a.y - b.y; });
+    return items.slice(0, 60);
+}
+
+// cree les textes editables (+ efface l'ancien texte)
+function convertBoxes(doc, src, items, autoMode) {
+    var W = docW(doc), H = docH(doc), base = baseOf(W, H), i, it, f;
+    try { if (src.kind == LayerKind.SMARTOBJECT) src.rasterize(RasterizeType.ENTIRELAYER); } catch (e0) {}
+    if (autoMode) {
+        var bak = src.duplicate();
+        bak.name = "Original (sauvegarde)";
+        bak.visible = false;
+        try { if (src.isBackgroundLayer) src.isBackgroundLayer = false; } catch (e1) {}
+        src.name = "Fond nettoyé";
+    }
+    if (STATE.mgErase) eraseBoxes(doc, src, items);
+    for (i = 0; i < items.length; i++) {
+        it = items[i];
+        f = (it.h >= base * 0.04) ? STATE.fontT : STATE.fontB;
+        addTextFit(doc, it.txt, it, it.fg, f);
+    }
+}
+
+function extractSubject(doc, src, fillBehind) {
+    doc.activeLayer = src;
+    selectSubject();
+    if (!hasSelection(doc)) throw new Error("Aucun sujet détecté.");
+    copyToLayer();
+    var sub = doc.activeLayer;
+    sub.name = "Sujet détouré";
+    if (fillBehind) {
+        doc.activeLayer = src;
+        try { doc.selection.expand(6); contentAwareFill(); } catch (e) {}
+    }
+    doc.selection.deselect();
+    return sub;
+}
+
+ACTIONS.magic = function () {
+    var doc = needDoc();
+    var src = pixelLayer(doc);
+    var items = runOCR(doc);
+    if (items.length == 0) throw new Error("Aucun texte détecté. Essaie le mode manuel (sélection + texte).");
+    var i, c;
+    for (i = 0; i < items.length; i++) {
+        c = sampleBox(doc, items[i]);
+        items[i].fg = c.fg;
+        items[i].bg = c.bg;
+    }
+    var subjectNote = "";
+    $.global.AE_JOB = function () {
+        convertBoxes(doc, src, items, true);
+        if (STATE.mgSubject) {
+            try { extractSubject(doc, src, STATE.mgFill); }
+            catch (e) { subjectNote = " (sujet non détouré : " + e.message + ")"; }
+        }
+    };
+    doc.suspendHistory("Calque magique", "AE_JOB()");
+    STATE.status = "OK : " + items.length + " texte(s) converti(s) en calques éditables" + subjectNote + ".";
+};
+
+ACTIONS.mgtext = function () {
+    var doc = needDoc();
+    needSel(doc);
+    var txt = trim(STATE.mgTxt);
+    if (txt === "") throw new Error("Tape d'abord le texte à créer dans le champ « Texte ».");
+    var src = pixelLayer(doc);
+    var b = selBox(doc);
+    var c = sampleBox(doc, b);
+    b.fg = c.fg; b.bg = c.bg; b.txt = txt;
+    $.global.AE_JOB = function () { convertBoxes(doc, src, [b], false); };
+    doc.suspendHistory("Sélection vers texte", "AE_JOB()");
+    STATE.status = "OK : sélection convertie en texte éditable.";
+};
+
+ACTIONS.mgisolate = function () {
+    var doc = needDoc();
+    needSel(doc);
+    var src = pixelLayer(doc);
+    $.global.AE_JOB = function () {
+        copyToLayer();
+        doc.activeLayer.name = "Élément isolé";
+        if (STATE.mgFill) {
+            doc.activeLayer = src;
+            try { doc.selection.expand(4); contentAwareFill(); } catch (e) {}
+        }
+        doc.selection.deselect();
+    };
+    doc.suspendHistory("Isoler la sélection", "AE_JOB()");
+    STATE.status = "OK : sélection isolée sur son propre calque.";
+};
+
+ACTIONS.mgsubject = function () {
+    var doc = needDoc();
+    var src = pixelLayer(doc);
+    $.global.AE_JOB = function () { extractSubject(doc, src, STATE.mgFill); };
+    doc.suspendHistory("Détourer le sujet", "AE_JOB()");
+    STATE.status = "OK : sujet détouré sur son propre calque.";
+};
+
+// ---------------------------------------------------------------
+//  RETOUCHE (inspirée de Retouch Pro Studio)
+// ---------------------------------------------------------------
+var SKIN_LV = [["BEAUTÉ X", 3, 42], ["BEAUTÉ XL", 5, 34], ["BEAUTÉ XXL", 8, 26], ["BEAUTÉ XXXL", 11, 18]];
+var CGUIDES = [["Rose doux", "E8A0A0"], ["Rose profond", "C96B75"], ["Rouge soirée", "B94E61"], ["Ambre chaud", "F2C078"],
+    ["Orange pub", "D98A36"], ["Or", "E3B15B"], ["Jaune solaire", "D8C64B"], ["Bleu froid", "5B8BD9"],
+    ["Cyan frais", "4BC4D8"], ["Vert nature", "6BC47A"], ["Violet club", "8A5BD9"], ["Sépia vintage", "B58A5A"]];
+
+function rpDup(doc, name) {
+    var b = pixelLayer(doc);
+    var l = b.duplicate();
+    l.name = "Retouche - " + name;
+    doc.activeLayer = l;
+    return l;
+}
+// si une selection existe : elle devient un masque (bord adouci) du calque
+function maskIfSelection(doc, layer, feather) {
+    if (!hasSelection(doc)) return false;
+    if (feather > 0) { try { doc.selection.feather(feather); } catch (e) {} }
+    doc.activeLayer = layer;
+    layerMask(true);
+    return true;
+}
+function rtK(doc) { return baseOf(docW(doc), docH(doc)) / 1080; }
+function rtDone(doc, msg) { try { doc.selection.deselect(); } catch (e) {} STATE.status = "OK : " + msg; }
+
+ACTIONS.rtcut = function () {
+    withDoc("Détourer le sujet (masque)", function (doc) {
+        var l = rpDup(doc, "Sujet détouré (masque)");
+        selectSubject();
+        if (!hasSelection(doc)) throw new Error("Aucun sujet détecté.");
+        doc.activeLayer = l;
+        layerMask(true);
+        doc.selection.deselect();
+    });
+    STATE.status = "OK : sujet détouré avec masque éditable.";
+};
+
+ACTIONS.rtblur = function () {
+    withDoc("Flou d'arrière-plan", function (doc) {
+        var base = pixelLayer(doc);
+        var b = base.duplicate();
+        b.name = "Retouche - Fond flou";
+        doc.activeLayer = b;
+        b.applyGaussianBlur(Math.max(1, STATE.rtBlur * rtK(doc)));
+        doc.activeLayer = base;
+        selectSubject();
+        if (!hasSelection(doc)) throw new Error("Aucun sujet détecté : flou annulé.");
+        doc.activeLayer = b;
+        layerMask(false);
+        doc.selection.deselect();
+        doc.activeLayer = base;
+    });
+    STATE.status = "OK : fond flouté (sujet net).";
+};
+
+ACTIONS.rtskin = function () {
+    var lv = SKIN_LV[STATE.rtSkin] || SKIN_LV[1];
+    withDoc(lv[0], function (doc) {
+        var base = pixelLayer(doc), r = Math.max(1, lv[1] * rtK(doc));
+        var low = base.duplicate();
+        low.name = "Basses fréquences";
+        doc.activeLayer = low;
+        low.applyGaussianBlur(r);
+        doc.activeLayer = base;
+        var high = base.duplicate();
+        high.name = "Hautes fréquences";
+        high.move(low, ElementPlacement.PLACEBEFORE);
+        doc.activeLayer = high;
+        high.applyHighPass(r);
+        high.blendMode = BlendMode.LINEARLIGHT;
+        high.opacity = lv[2];
+        var g = doc.layerSets.add();
+        g.name = "Peau - " + lv[0];
+        low.move(g, ElementPlacement.INSIDE);
+        high.move(g, ElementPlacement.INSIDE);
+        doc.activeLayer = g;
+        if (hasSelection(doc)) { try { doc.selection.feather(Math.max(2, 10 * rtK(doc))); } catch (e) {} layerMask(true); }
+        try { doc.selection.deselect(); } catch (e2) {}
+    });
+    STATE.status = "OK : " + lv[0] + " appliqué (séparation de fréquences simplifiée).";
+};
+
+function defLight(key, blend, label) {
+    ACTIONS[key] = function () {
+        withDoc(label, function (doc) {
+            var l = rpDup(doc, label);
+            l.blendMode = blend;
+            l.opacity = Math.min(100, STATE.rtLight * 12);
+            maskIfSelection(doc, l, 25 * rtK(doc));
+            try { doc.selection.deselect(); } catch (e) {}
+        });
+        STATE.status = "OK : " + label + " appliqué (niveau " + STATE.rtLight + ").";
+    };
+}
+defLight("rtlighter", BlendMode.SCREEN, "Éclaircir");
+defLight("rtdarker", BlendMode.MULTIPLY, "Assombrir");
+
+ACTIONS.rtdb = function () {
+    withDoc("Dodge & Burn", function (doc) {
+        var l = doc.artLayers.add();
+        l.name = "Retouche - Dodge & Burn (gris 50%)";
+        doc.selection.selectAll();
+        doc.selection.fill(rgb2color([128, 128, 128]));
+        doc.selection.deselect();
+        l.blendMode = BlendMode.SOFTLIGHT;
+    });
+    STATE.status = "OK : calque Dodge & Burn créé. Peins en blanc (éclaircir) ou noir (assombrir), pinceau doux 5 à 10 %.";
+};
+
+ACTIONS.rtsharp = function () {
+    withDoc("Netteté pro", function (doc) {
+        var l = rpDup(doc, "Netteté pro");
+        l.applyUnSharpMask(110, 1.2 * Math.max(1, rtK(doc)), 2);
+        l.opacity = 75;
+        maskIfSelection(doc, l, 4);
+        try { doc.selection.deselect(); } catch (e) {}
+    });
+    STATE.status = "OK : netteté appliquée.";
+};
+
+ACTIONS.rtcolor = function () {
+    var g = CGUIDES[STATE.rtCol] || CGUIDES[0];
+    withDoc("Color guide " + g[0], function (doc) {
+        var l = doc.artLayers.add();
+        l.name = "Color guide - " + g[0];
+        doc.selection.selectAll();
+        doc.selection.fill(rgb2color(hex2rgb(g[1])));
+        doc.selection.deselect();
+        l.blendMode = BlendMode.COLOR;
+        l.opacity = STATE.rtColOpa;
+    });
+    STATE.status = "OK : color guide « " + g[0] + " » ajouté (" + STATE.rtColOpa + " %).";
+};
+
+ACTIONS.rteyes = function () {
+    withDoc("Améliorer les yeux", function (doc) {
+        needSel(doc);
+        var l = rpDup(doc, "Yeux");
+        l.applyUnSharpMask(120, 1.0, 2);
+        l.blendMode = BlendMode.SCREEN;
+        l.opacity = 22;
+        maskIfSelection(doc, l, 2);
+        rtDone(doc, "");
+    });
+    STATE.status = "OK : yeux améliorés (éclaircis + plus nets).";
+};
+
+ACTIONS.rtteeth = function () {
+    withDoc("Blanchir les dents", function (doc) {
+        needSel(doc);
+        var l = rpDup(doc, "Dents - éclaircir");
+        l.blendMode = BlendMode.SCREEN;
+        l.opacity = 18;
+        maskIfSelection(doc, l, 2);
+        var n = doc.artLayers.add();
+        n.name = "Retouche - Dents - neutraliser le jaune";
+        doc.selection.fill(rgb2color([255, 255, 255]));
+        n.blendMode = BlendMode.COLOR;
+        n.opacity = 45;
+        rtDone(doc, "");
+    });
+    STATE.status = "OK : dents blanchies (jaune neutralisé + éclairci).";
+};
+
+ACTIONS.rtbrows = function () {
+    withDoc("Foncer les sourcils", function (doc) {
+        needSel(doc);
+        var l = rpDup(doc, "Sourcils");
+        l.blendMode = BlendMode.MULTIPLY;
+        l.opacity = 28;
+        maskIfSelection(doc, l, 3);
+        rtDone(doc, "");
+    });
+    STATE.status = "OK : sourcils renforcés.";
+};
+
+function defDetail(key, label, radius) {
+    ACTIONS[key] = function () {
+        withDoc("Détails " + label, function (doc) {
+            needSel(doc);
+            var l = rpDup(doc, "Détails " + label);
+            l.applyHighPass(radius * Math.max(1, rtK(doc)));
+            l.blendMode = BlendMode.OVERLAY;
+            l.opacity = 60;
+            maskIfSelection(doc, l, 3);
+            rtDone(doc, "");
+        });
+        STATE.status = "OK : détails " + label + " renforcés.";
+    };
+}
+defDetail("rthair", "cheveux", 3);
+defDetail("rtcloth", "vêtements", 2);
+
+ACTIONS.rtmakeup = function () {
+    withDoc("Maquillage", function (doc) {
+        needSel(doc);
+        try { doc.selection.feather(Math.max(2, 6 * rtK(doc))); } catch (e) {}
+        var l = doc.artLayers.add();
+        l.name = "Retouche - Make-up";
+        doc.selection.fill(rgb2color(palRGB(STATE.rtMkCol)));
+        l.blendMode = BlendMode.COLOR;
+        l.opacity = STATE.rtMkOpa;
+        rtDone(doc, "");
+    });
+    STATE.status = "OK : maquillage appliqué sur la sélection.";
+};
+
+ACTIONS.rtdup = function () {
+    withDoc("Copie de sécurité", function (doc) { rpDup(doc, "Copie de sécurité"); });
+    STATE.status = "OK : calque dupliqué.";
+};
+ACTIONS.rtdesel = function () {
+    var doc = needDoc();
+    doc.selection.deselect();
+    STATE.status = "OK : sélection retirée.";
+};
+
+
+function runAction(a) {
+    var oldR = app.preferences.rulerUnits, oldT = app.preferences.typeUnits;
+    app.preferences.rulerUnits = Units.PIXELS;
+    app.preferences.typeUnits = TypeUnits.PIXELS;
+    try {
+        ACTIONS[a.id](a);
+    } catch (e) {
+        STATE.status = "Erreur : " + e.message + (e.line ? " (ligne " + e.line + ")" : "");
+    } finally {
+        app.preferences.rulerUnits = oldR;
+        app.preferences.typeUnits = oldT;
+    }
+}
+
+// ---------------------------------------------------------------
+//  INTERFACE (ScriptUI) : palette flottante persistante
+// ---------------------------------------------------------------
+function setBG(c, col) { try { c.graphics.backgroundColor = c.graphics.newBrush(c.graphics.BrushType.SOLID_COLOR, col); } catch (e) {} }
+function setFG(c, col) { try { c.graphics.foregroundColor = c.graphics.newPen(c.graphics.PenType.SOLID_COLOR, col, 1); } catch (e) {} }
+function setFont(c, bold, size) {
+    try { c.graphics.font = ScriptUI.newFont("Segoe UI", bold ? ScriptUI.FontStyle.BOLD : ScriptUI.FontStyle.REGULAR, size); } catch (e) {}
+}
+
+function styleBtn(b, kind) {
+    if (!CUSTOM_DRAW) return;
+    b.onDraw = function () {
+        try {
+            var g = this.graphics, w = this.size.width, h = this.size.height;
+            var active = (kind == "tab" && STATE.tab == this.idx);
+            var bg = (kind == "primary") ? C_ACC_DK : ((kind == "tab") ? (active ? C_ACC : C_TABOFF) : C_BTN);
+            var fg = (kind == "tab" && active) ? [0.02, 0.08, 0.04, 1] : C_TXT;
+            g.newPath(); g.rectPath(0, 0, w, h); g.fillPath(g.newBrush(g.BrushType.SOLID_COLOR, bg));
+            if (kind != "tab") {
+                g.newPath(); g.rectPath(0, 0, w, h);
+                g.strokePath(g.newPen(g.PenType.SOLID_COLOR, (kind == "primary") ? C_ACC : C_DIM, 1));
+            }
+            var f = ScriptUI.newFont("Segoe UI", ScriptUI.FontStyle.BOLD, 11);
+            var m = g.measureString(this.text, f);
+            g.drawString(this.text, g.newPen(g.PenType.SOLID_COLOR, fg, 1), Math.max(2, (w - m.width) / 2), Math.max(1, (h - m.height) / 2), f);
+        } catch (e) {}
+    };
+}
+
+function showTab(i) {
+    var k;
+    STATE.tab = i;
+    for (k = 0; k < pages.length; k++) pages[k].visible = (k == i);
+    for (k = 0; k < tabBtns.length; k++) {
+        try { tabBtns[k].notify("onDraw"); } catch (e1) {}
+        try { tabBtns[k].hide(); tabBtns[k].show(); } catch (e2) {}
+    }
+}
+
+// interface -> STATE
+function readState() {
+    var k, o;
+    for (k in CTRL) {
+        o = CTRL[k];
+        try {
+            if (o.t == "edit") STATE[k] = o.c.text;
+            else if (o.t == "dd") { if (o.c.selection) STATE[k] = o.c.selection.index; }
+            else if (o.t == "font") { if (o.c.selection) STATE[k] = o.c.selection.ps; }
+            else if (o.t == "slider") STATE[k] = Math.round(o.c.value);
+            else if (o.t == "check") STATE[k] = !!o.c.value;
+            else if (o.t == "list") STATE[k] = o.c.selection ? o.c.selection.index : -1;
+        } catch (e) {}
+    }
+}
+
+// STATE -> interface (apres favoris, choix de police, reinitialisation...)
+function syncUI() {
+    var k, o, i, found, it;
+    for (k in CTRL) {
+        o = CTRL[k];
+        try {
+            if (o.t == "edit") o.c.text = String(STATE[k]);
+            else if (o.t == "dd") o.c.selection = Math.max(0, Math.min(o.c.items.length - 1, STATE[k]));
+            else if (o.t == "font") {
+                found = -1;
+                for (i = 0; i < o.c.items.length; i++) { if (o.c.items[i].ps == STATE[k]) found = i; }
+                if (found < 0) {
+                    it = o.c.add("item", FONTMAP[STATE[k]] || STATE[k]);
+                    it.ps = STATE[k];
+                    found = o.c.items.length - 1;
+                }
+                o.c.selection = found;
+            }
+            else if (o.t == "slider") { o.c.value = STATE[k]; if (o.lab) o.lab.text = String(Math.round(STATE[k])); }
+            else if (o.t == "check") o.c.value = !!STATE[k];
+            else if (o.t == "list") {
+                o.c.removeAll();
+                for (i = 0; i < STATE.favs.length; i++) o.c.add("item", STATE.favs[i].n);
+                if (STATE.favSel >= 0 && STATE.favSel < STATE.favs.length) o.c.selection = STATE.favSel;
+            }
+        } catch (e) {}
+    }
+}
+
+function fire(id) {
+    readState();
+    STATE.status = "Traitement en cours...";
+    try { statusCtl.text = STATE.status; win.update(); } catch (e0) {}
+    runAction({ id: id });
+    syncUI();
+    try { statusCtl.text = STATE.status; } catch (e1) {}
+    saveCfg();
+}
+
+function buildUI() {
+    CTRL = {}; pages = []; tabBtns = [];
+    win = new Window("palette", "Affiche Express  v" + VERSION, undefined, { resizeable: false });
+    win.orientation = "column"; win.alignChildren = "fill"; win.spacing = 6; win.margins = 12;
+    setBG(win, C_BG);
+
+    // ---- helpers de construction ----
+    function row(parent) {
+        var g = parent.add("group");
+        g.orientation = "row"; g.alignChildren = ["left", "center"]; g.spacing = 6;
+        return g;
+    }
+    function lab(parent, text, w) {
+        var s = parent.add("statictext", undefined, text);
+        if (w) s.preferredSize.width = w;
+        setFG(s, C_TXT);
+        return s;
+    }
+    function note(parent, text) {
+        var s = parent.add("statictext", undefined, text);
+        setFG(s, C_DIM);
+        try { s.graphics.font = ScriptUI.newFont("Segoe UI", ScriptUI.FontStyle.REGULAR, 9); } catch (e) {}
+        return s;
+    }
+    function heading(parent, text) {
+        var s = parent.add("statictext", undefined, text.toUpperCase());
+        setFont(s, true, 10); setFG(s, C_ACC);
+        return s;
+    }
+    function edit(parent, key, w) {
+        var e = parent.add("edittext", undefined, String(STATE[key]));
+        e.preferredSize.width = w;
+        CTRL[key] = { t: "edit", c: e };
+        return e;
+    }
+    function dropIdx(parent, key, labels, w) {
+        var d = parent.add("dropdownlist", undefined, []), i;
+        for (i = 0; i < labels.length; i++) d.add("item", labels[i]);
+        d.selection = Math.max(0, Math.min(labels.length - 1, STATE[key]));
+        d.preferredSize.width = w;
+        CTRL[key] = { t: "dd", c: d };
+        return d;
+    }
+    function palLabels() { var a = [], i; for (i = 0; i < PALETTE.length; i++) a.push(PALETTE[i][0]); return a; }
+    function dropFont(parent, key, w) {
+        var d = parent.add("dropdownlist", undefined, []), list = fontList(), i, sel = -1, it;
+        for (i = 0; i < list.length; i++) {
+            it = d.add("item", list[i].l);
+            it.ps = list[i].p;
+            if (list[i].p == STATE[key]) sel = i;
+        }
+        if (sel < 0) { it = d.add("item", FONTMAP[STATE[key]] || STATE[key]); it.ps = STATE[key]; sel = d.items.length - 1; }
+        d.selection = sel;
+        d.preferredSize.width = w;
+        CTRL[key] = { t: "font", c: d };
+        return d;
+    }
+    function slider(parent, key, min, max, w) {
+        var s = parent.add("slider", undefined, STATE[key], min, max);
+        s.preferredSize.width = w;
+        var v = lab(parent, String(Math.round(STATE[key])), 30);
+        s.onChanging = function () { v.text = String(Math.round(this.value)); };
+        CTRL[key] = { t: "slider", c: s, lab: v };
+        return s;
+    }
+    function check(parent, key, text) {
+        var c = parent.add("checkbox", undefined, "");
+        c.value = !!STATE[key];
+        lab(parent, text);
+        CTRL[key] = { t: "check", c: c };
+        return c;
+    }
+    function btn(parent, text, w, id, kind) {
+        var b = parent.add("button", undefined, text);
+        b.preferredSize = [w, 26];
+        styleBtn(b, kind || "sec");
+        b.onClick = function () { fire(id); };
+        return b;
+    }
+
+    // ---- en-tete ----
+    var head = row(win);
+    var t1 = head.add("statictext", undefined, "AFFICHE"); setFont(t1, true, 20); setFG(t1, C_TXT); t1.preferredSize.width = 100;
+    var t2 = head.add("statictext", undefined, "EXPRESS"); setFont(t2, true, 20); setFG(t2, C_ACC); t2.preferredSize.width = 110;
+    var t3 = head.add("statictext", undefined, "palette persistante • sans IA"); setFG(t3, C_DIM);
+
+    // ---- onglets (2 rangees de 4) ----
+    var names = ["Affiche", "Formes", "Effets", "Fond", "Magique", "Retouche", "Export", "Réglages"], i, r;
+    var bar = win.add("group");
+    bar.orientation = "column"; bar.spacing = 3; bar.alignChildren = ["fill", "fill"];
+    var barRows = [bar.add("group"), bar.add("group")];
+    for (i = 0; i < 2; i++) { barRows[i].orientation = "row"; barRows[i].spacing = 3; barRows[i].alignChildren = ["fill", "fill"]; }
+    for (i = 0; i < names.length; i++) {
+        (function (idx) {
+            var b = barRows[idx < 4 ? 0 : 1].add("button", undefined, names[idx]);
+            b.preferredSize = [112, 26];
+            b.idx = idx;
+            styleBtn(b, "tab");
+            b.onClick = function () { showTab(idx); };
+            tabBtns.push(b);
+        })(i);
+    }
+
+    var stack = win.add("group");
+    stack.orientation = "stack"; stack.alignChildren = ["fill", "top"];
+    for (i = 0; i < 8; i++) {
+        var pg = stack.add("group");
+        pg.orientation = "column"; pg.alignChildren = "fill"; pg.spacing = 5; pg.margins = [4, 6, 4, 4];
+        pg.visible = (i == STATE.tab);
+        pages.push(pg);
+    }
+
+    // ======== PAGE 0 : AFFICHE ========
+    var p0 = pages[0];
+    heading(p0, "Contenu de l'affiche   ( | = saut de ligne )");
+    r = row(p0); lab(r, "Titre", 80); edit(r, "txtTitle", 360);
+    r = row(p0); lab(r, "Sous-titre", 80); edit(r, "txtSub", 360);
+    r = row(p0); lab(r, "Date", 80); edit(r, "txtDate", 360);
+    r = row(p0); lab(r, "Lieu", 80); edit(r, "txtLieu", 360);
+    r = row(p0); lab(r, "Bas de page", 80); edit(r, "txtFoot", 360);
+    r = row(p0); lab(r, "Texte libre", 80); edit(r, "txtFree", 360);
+    heading(p0, "Style des textes");
+    r = row(p0); lab(r, "Police titre", 80); dropFont(r, "fontT", 270); btn(r, "...", 40, "pickfontT");
+    r = row(p0); lab(r, "Police texte", 80); dropFont(r, "fontB", 270); btn(r, "...", 40, "pickfontB");
+    r = row(p0); lab(r, "Couleur titre", 80); dropIdx(r, "colT", palLabels(), 130); lab(r, "Couleur texte", 78); dropIdx(r, "colX", palLabels(), 130);
+    r = row(p0); check(r, "caps", "Titre en MAJUSCULES");
+    heading(p0, "Affiche complète en 1 clic");
+    var kn = [], k; for (k = 0; k < KITS.length; k++) kn.push(KITS[k].n);
+    var sn = [], s; for (s = 0; s < SIZES.length; s++) sn.push(SIZES[s][0]);
+    r = row(p0); lab(r, "Kit", 80); dropIdx(r, "kit", kn, 130); lab(r, "Format", 78); dropIdx(r, "size", sn, 200);
+    r = row(p0); lab(r, "L x H perso", 80); edit(r, "cw", 60); lab(r, "x", 10); edit(r, "ch", 60);
+    r = row(p0); btn(r, "AFFICHE COMPLÈTE", 230, "poster", "primary"); btn(r, "Nouveau document vide", 200, "newdoc");
+    heading(p0, "Ajouter un texte au document ouvert");
+    r = row(p0); btn(r, "Titre", 88, "title"); btn(r, "Sous-titre", 88, "sub"); btn(r, "Date", 88, "date"); btn(r, "Lieu", 88, "lieu"); btn(r, "Bas de page", 88, "foot");
+    r = row(p0); btn(r, "Texte libre", 140, "free"); btn(r, "Texte 3D", 140, "free3d");
+
+    // ======== PAGE 1 : FORMES ========
+    var p1 = pages[1];
+    heading(p1, "Bandeau");
+    r = row(p1); lab(r, "Texte", 90); edit(r, "bnrTxt", 230); dropIdx(r, "bnrPos", BNR_POS, 130);
+    r = row(p1); lab(r, "Couleur", 90); dropIdx(r, "bnrCol", palLabels(), 110); lab(r, "Texte", 40); dropIdx(r, "bnrTxtCol", palLabels(), 110); btn(r, "Ajouter", 80, "banner", "primary");
+    heading(p1, "Sticker / badge");
+    r = row(p1); lab(r, "Forme", 90); dropIdx(r, "stkShape", SHAPES, 110); lab(r, "Place", 40); dropIdx(r, "stkPos", STK_POS, 130);
+    r = row(p1); lab(r, "Texte", 90); edit(r, "stkTxt", 200);
+    r = row(p1); lab(r, "Couleur", 90); dropIdx(r, "stkCol", palLabels(), 110); lab(r, "Texte", 40); dropIdx(r, "stkTxtCol", palLabels(), 110); btn(r, "Ajouter", 80, "sticker", "primary");
+    heading(p1, "Cadre");
+    r = row(p1); lab(r, "Couleur", 90); dropIdx(r, "frmCol", palLabels(), 110); lab(r, "Épaisseur", 60); slider(r, "frmW", 1, 30, 90); btn(r, "Ajouter", 80, "frame", "primary");
+    heading(p1, "Image dans une forme");
+    r = row(p1); lab(r, "Forme", 90); dropIdx(r, "imgShape", SHAPES, 110); lab(r, "Taille %", 60); slider(r, "imgSize", 20, 100, 90);
+    r = row(p1); btn(r, "Choisir une image + insérer", 220, "imgshape", "primary"); btn(r, "Importer une image", 180, "importimg");
+
+    // ======== PAGE 2 : EFFETS ========
+    var p2 = pages[2];
+    heading(p2, "Effets sur le calque actif");
+    r = row(p2); lab(r, "Couleur", 90); dropIdx(r, "fxCol", palLabels(), 150);
+    r = row(p2); lab(r, "Taille", 90); slider(r, "fxSize", 1, 120, 250);
+    r = row(p2); lab(r, "Distance", 90); slider(r, "fxDist", 0, 80, 250);
+    r = row(p2); lab(r, "Opacité %", 90); slider(r, "fxOpa", 10, 100, 250);
+    r = row(p2); check(r, "fxSh", "Ombre"); check(r, "fxGl", "Lueur"); check(r, "fxSt", "Contour");
+    r = row(p2); btn(r, "Appliquer les effets", 160, "fxapply", "primary"); btn(r, "Néon", 100, "fxneon"); btn(r, "Retirer", 100, "fxclear");
+    heading(p2, "Texte 3D (calque texte actif)");
+    r = row(p2); lab(r, "Profondeur", 90); slider(r, "fxDepth", 2, 60, 250);
+    r = row(p2); lab(r, "Direction", 90); dropIdx(r, "fxAngle", ANGLES, 130); btn(r, "Extruder", 120, "fx3d", "primary");
+    heading(p2, "Ambiances (nouveaux calques)");
+    r = row(p2); lab(r, "Orbe : place", 90); dropIdx(r, "orbPos", ORB_POS, 130); lab(r, "Taille", 40); slider(r, "orbSize", 10, 100, 110);
+    r = row(p2); btn(r, "Orbe lumineux", 140, "orb"); btn(r, "Vignette", 100, "vignette"); btn(r, "Bokeh", 100, "bokeh");
+
+    // ======== PAGE 3 : FOND ========
+    var p3 = pages[3];
+    heading(p3, "Fond de l'affiche");
+    r = row(p3); lab(r, "Type", 90); dropIdx(r, "bgType", BG_TYPES, 260);
+    r = row(p3); lab(r, "Couleur A", 90); dropIdx(r, "bgA", palLabels(), 150);
+    r = row(p3); lab(r, "Couleur B", 90); dropIdx(r, "bgB", palLabels(), 150);
+    r = row(p3); btn(r, "Appliquer le fond", 200, "bg", "primary");
+    heading(p3, "Rayons (sunburst, couleur A)");
+    r = row(p3); lab(r, "Nombre", 90); slider(r, "rayN", 6, 48, 250);
+    r = row(p3); btn(r, "Ajouter des rayons", 200, "rays");
+    note(p3, "Le fond se place sous tous les calques. Dégradés générés par code, sans IA.");
+
+    // ======== PAGE 4 : MAGIQUE ========
+    var p4 = pages[4];
+    heading(p4, "Calque magique : rendre une affiche image éditable");
+    note(p4, "Ouvre l'affiche (JPG/PNG), sélectionne son calque image, puis lance l'analyse.");
+    r = row(p4); check(r, "mgErase", "Effacer le texte d'origine"); check(r, "mgSubject", "Détourer le sujet");
+    r = row(p4); check(r, "mgFill", "Combler le trou derrière le sujet / l'élément isolé");
+    r = row(p4); lab(r, "Marge d'effacement", 110); slider(r, "mgPad", 0, 40, 200);
+    r = row(p4); lab(r, "Langue OCR", 110); edit(r, "mgLang", 90); lab(r, "(vide = auto ; ex. fr-FR, en-US)");
+    r = row(p4); btn(r, "ANALYSER L'AFFICHE (OCR)", 280, "magic", "primary");
+    note(p4, "Texte reconnu par le moteur Windows (hors ligne), en calques de texte éditables.");
+    heading(p4, "Mode manuel (tu sélectionnes, le script fait le reste)");
+    r = row(p4); lab(r, "Texte", 50); edit(r, "mgTxt", 370);
+    r = row(p4); btn(r, "Sélection → texte éditable", 200, "mgtext", "primary"); btn(r, "Détourer le sujet", 170, "mgsubject");
+    r = row(p4); btn(r, "Isoler la sélection en calque", 240, "mgisolate");
+    note(p4, "Marquee/lasso autour d'un texte : tape-le ci-dessus. Une sélection quelconque peut aussi être isolée.");
+    note(p4, "Les polices utilisées sont celles de l'onglet Affiche (titre pour les gros textes).");
+
+    // ======== PAGE 5 : RETOUCHE ========
+    var p5 = pages[5];
+    heading(p5, "Détourage et fond");
+    r = row(p5); btn(r, "Détourer le sujet (masque)", 190, "rtcut", "primary"); btn(r, "Flou d'arrière-plan", 150, "rtblur");
+    r = row(p5); lab(r, "Force du flou", 90); slider(r, "rtBlur", 4, 60, 250);
+    heading(p5, "Beauté (peau)");
+    r = row(p5); lab(r, "Niveau", 90); dropIdx(r, "rtSkin", ["BEAUTÉ X (léger)", "BEAUTÉ XL", "BEAUTÉ XXL", "BEAUTÉ XXXL (max)"], 150); btn(r, "Lisser la peau", 130, "rtskin", "primary");
+    note(p5, "Séparation de fréquences. Avec une sélection active, l'effet ne touche que la zone.");
+    heading(p5, "Lumière");
+    r = row(p5); lab(r, "Niveau", 90); slider(r, "rtLight", 1, 5, 250);
+    r = row(p5); btn(r, "Éclaircir", 100, "rtlighter"); btn(r, "Assombrir", 100, "rtdarker"); btn(r, "Dodge & Burn", 110, "rtdb"); btn(r, "Netteté pro", 100, "rtsharp");
+    heading(p5, "Color guides");
+    var cgn = [], c; for (c = 0; c < CGUIDES.length; c++) cgn.push(CGUIDES[c][0]);
+    r = row(p5); lab(r, "Teinte", 90); dropIdx(r, "rtCol", cgn, 130); lab(r, "Force %", 50); slider(r, "rtColOpa", 5, 60, 90);
+    r = row(p5); btn(r, "Ajouter le color guide", 200, "rtcolor", "primary");
+    heading(p5, "Zones (sélectionne d'abord la zone)");
+    r = row(p5); btn(r, "Yeux", 84, "rteyes"); btn(r, "Dents", 84, "rtteeth"); btn(r, "Sourcils", 84, "rtbrows"); btn(r, "Cheveux", 84, "rthair"); btn(r, "Vêtements", 84, "rtcloth");
+    r = row(p5); lab(r, "Make-up", 60); dropIdx(r, "rtMkCol", palLabels(), 100); lab(r, "Force", 40); slider(r, "rtMkOpa", 5, 80, 90); btn(r, "Appliquer", 80, "rtmakeup");
+    r = row(p5); btn(r, "Dupliquer le calque", 140, "rtdup"); btn(r, "Désélectionner", 130, "rtdesel");
+
+    // ======== PAGE 6 : EXPORT ========
+    var p6 = pages[6];
+    heading(p6, "Exporter le document actif");
+    r = row(p6); lab(r, "Format", 90); dropIdx(r, "expFmt", EXP_FMT, 90); lab(r, "Largeur", 50);
+    var wl = [], w; for (w = 0; w < EXP_W.length; w++) wl.push(EXP_W[w][0]);
+    dropIdx(r, "expW", wl, 150);
+    r = row(p6); lab(r, "Qualité JPG %", 90); slider(r, "expQ", 40, 100, 250);
+    r = row(p6); lab(r, "Dossier", 90);
+    var de = edit(r, "expDir", 250);
+    var bb = r.add("button", undefined, "...");
+    bb.preferredSize = [40, 26]; styleBtn(bb, "sec");
+    bb.onClick = function () { var f = Folder.selectDialog("Dossier d'export"); if (f) de.text = f.fsName; };
+    note(p6, "(vide = dossier du document, sinon Bureau\\AfficheExpress)");
+    r = row(p6); btn(r, "Exporter", 130, "doexport", "primary"); btn(r, "Pack réseaux (3 fichiers)", 190, "pack"); btn(r, "Ouvrir dossier", 120, "opendir");
+
+    // ======== PAGE 7 : REGLAGES ========
+    var p7 = pages[7];
+    heading(p7, "Favoris (styles enregistrés)");
+    var lb = p7.add("listbox", undefined, []);
+    lb.preferredSize = [440, 110];
+    for (i = 0; i < STATE.favs.length; i++) lb.add("item", STATE.favs[i].n);
+    if (STATE.favSel >= 0 && STATE.favSel < STATE.favs.length) lb.selection = STATE.favSel;
+    CTRL.favSel = { t: "list", c: lb };
+    r = row(p7); lab(r, "Nom", 40); edit(r, "favName", 220); btn(r, "Enregistrer", 100, "favsave", "primary");
+    r = row(p7); btn(r, "Appliquer", 110, "favapply"); btn(r, "Supprimer", 110, "favdel");
+    heading(p7, "Couleur personnalisée");
+    r = row(p7); lab(r, "Hex (#...)", 90); edit(r, "customHex", 100); lab(r, "→ choisir « Perso (hex) » dans les listes de couleurs");
+    heading(p7, "Divers");
+    r = row(p7); btn(r, "Réinitialiser tout", 150, "reset");
+    note(p7, "Config : " + CFG_FILE.fsName);
+
+    // ---- pied de fenetre ----
+    var foot = row(win);
+    statusCtl = foot.add("statictext", undefined, STATE.status, { truncate: "end" });
+    statusCtl.preferredSize = [380, 20];
+    setFG(statusCtl, C_ACC);
+    var cl = foot.add("button", undefined, "Fermer");
+    cl.preferredSize = [70, 26];
+    styleBtn(cl, "sec");
+    cl.onClick = function () { win.close(); };
+
+    win.onClose = function () {
+        try { STATE.winX = win.location[0]; STATE.winY = win.location[1]; } catch (e) {}
+        readState();
+        saveCfg();
+        try { G.AfficheExpressWin = null; } catch (e2) {}
+    };
+    return win;
+}
+
+// ---------------------------------------------------------------
+//  PROGRAMME PRINCIPAL
+// ---------------------------------------------------------------
+loadFonts();
+var saved = loadCfg();
+if (saved) { var kk; for (kk in saved) STATE[kk] = saved[kk]; }
+if (typeof STATE.customFonts != "object" || STATE.customFonts == null) STATE.customFonts = [];
+if (typeof STATE.favs != "object" || STATE.favs == null) STATE.favs = [];
+if (STATE.tab > 7 || STATE.tab < 0) STATE.tab = 0;
+initFontDefaults();
+STATE.status = "Prêt. Palette persistante : elle reste ouverte pendant que tu travailles.";
+
+buildUI();
+if (STATE.winX != null && STATE.winY != null) { try { win.location = [STATE.winX, STATE.winY]; } catch (e1) {} }
+G.AfficheExpressWin = win;
+win.show();
+
+})();
