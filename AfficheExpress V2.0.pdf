@@ -1,0 +1,2098 @@
+%PDF-1.4
+1 0 obj
+<< /Length 4984 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (﻿#target photoshop) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (#targetengine "AfficheExpressPalette") Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (/*) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (  ============================================================) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (   AFFICHE EXPRESS  v2.0  -  palette d'affiches pour Photoshop) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (   Sans IA, 100% script (ExtendScript).  Photoshop 2022+ / Windows) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (  ============================================================) Tj ET
+BT /F1 6.5 Tf 24 697 Td (   NOUVEAUTES v2.0) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (   - Palette flottante PERSISTANTE (reste ouverte pendant que tu travailles)) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (   - Onglet MAGIQUE : rend une affiche image editable (texte reconnu par) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (     le moteur OCR de Windows, fond nettoye, sujet detoure)) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (   - Onglet RETOUCHE : detourage, flou de fond, beaute X a XXXL, lumiere,) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (     color guides, yeux / dents / sourcils / cheveux / make-up) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td () Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (   INSTALLATION) Tj ET
+BT /F1 6.5 Tf 24 632 Td (   - Test rapide : Fichier > Scripts > Parcourir... puis choisir ce fichier) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (   - Permanent : copier AfficheExpress.jsx dans) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (       C:\Program Files\Adobe\Adobe Photoshop 2022\Presets\Scripts) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (     puis redemarrer Photoshop (menu Fichier > Scripts).) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (   - Relancer le script alors que la palette est ouverte la remet au premier plan.) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td () Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (   REGLAGES RAPIDES (si l'interface s'affiche mal) :) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (   - DARK = false          -> theme clair classique) Tj ET
+BT /F1 6.5 Tf 24 567 Td (   - CUSTOM_DRAW = false   -> boutons natifs (sans dessin personnalise)) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (  ============================================================) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (*/) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (app.bringToFront();) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td () Tj ET
+BT /F1 6.5 Tf 24 526.375 Td ((function () {) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td () Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (var G = $.global;) Tj ET
+BT /F1 6.5 Tf 24 502 Td (try {) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    if (G.AfficheExpressWin && G.AfficheExpressWin.visible) { G.AfficheExpressWin.show(); G.AfficheExpressWin.active = true; return; }) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (} catch (e0) { G.AfficheExpressWin = null; }) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td () Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (var VERSION = "2.0";) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (var DARK = true;) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (var CUSTOM_DRAW = true;) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td () Tj ET
+BT /F1 6.5 Tf 24 437 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (//  THEME) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (var C_BG     = DARK ? [0.07, 0.08, 0.10, 1] : [0.93, 0.93, 0.93, 1];) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (var C_TXT    = DARK ? [0.90, 0.92, 0.95, 1] : [0.10, 0.10, 0.10, 1];) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (var C_DIM    = DARK ? [0.55, 0.59, 0.65, 1] : [0.35, 0.35, 0.35, 1];) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (var C_ACC    = DARK ? [0.10, 0.95, 0.45, 1] : [0.00, 0.55, 0.25, 1];) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (var C_ACC_DK = DARK ? [0.04, 0.30, 0.17, 1] : [0.80, 0.95, 0.85, 1];) Tj ET
+BT /F1 6.5 Tf 24 372 Td (var C_TABOFF = DARK ? [0.15, 0.16, 0.19, 1] : [0.82, 0.82, 0.82, 1];) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (var C_BTN    = DARK ? [0.17, 0.18, 0.21, 1] : [0.88, 0.88, 0.88, 1];) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td () Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (//  DONNEES) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (var PALETTE = [) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    ["Blanc", "FFFFFF"], ["Noir", "0A0A0A"], ["Or", "FFB800"], ["Jaune", "FFE600"],) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    ["Orange", "FF6A00"], ["Rouge", "E10600"], ["Rose", "FF2D95"], ["Violet", "8A2BE2"],) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    ["Bleu roi", "1E4DFF"], ["Cyan", "00D4FF"], ["Vert néon", "19FF6B"], ["Vert", "1FA855"],) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    ["Gris", "8A8F98"], ["Bleu nuit", "0B1B3A"], ["Bordeaux", "5A0F1E"], ["Perso (hex)", "CUSTOM"]) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (];) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td () Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (var SIZES = [) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    ["Story / Statut WhatsApp  1080x1920", 1080, 1920, 72],) Tj ET
+endstream
+endobj
+2 0 obj
+<< /Length 6476 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    ["Instagram portrait 4:5  1080x1350", 1080, 1350, 72],) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    ["Carré Instagram  1080x1080", 1080, 1080, 72],) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    ["Paysage Facebook  1200x630", 1200, 630, 72],) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    ["A4 portrait  2480x3508 (300 dpi)", 2480, 3508, 300],) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    ["A3 portrait  3508x4961 (300 dpi)", 3508, 4961, 300],) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    ["A5 portrait  1748x2480 (300 dpi)", 1748, 2480, 300],) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    ["Perso (L x H ci-dessous)", 0, 0, 72]) Tj ET
+BT /F1 6.5 Tf 24 697 Td (];) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td () Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (// type de fond : 0 uni, 1 lineaire vertical, 2 lineaire horizontal, 3 radial centre, 4 radial haut) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (var KITS = [) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    { n: "Soirée Or",      type: 3, a: "3A2600", b: "060606", title: "FFC21A", accent: "FFB800", text: "FFFFFF", orb: "FFB800", fx: "3d",     ra) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (  ys: false, bokeh: true,  vig: true },) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    { n: "Néon Club",      type: 3, a: "2A0E5E", b: "05050F", title: "FFFFFF", accent: "00D4FF", text: "E8F7FF", orb: "FF2D95", fx: "neon",   ra) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (  ys: false, bokeh: true,  vig: true },) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    { n: "Culte / Église", type: 4, a: "24408F", b: "060B22", title: "FFFFFF", accent: "F5D76E", text: "DCE6FF", orb: "FFF2B0", fx: "shadow", ra) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (  ys: true,  bokeh: false, vig: true },) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    { n: "Promo Rouge",    type: 1, a: "E10600", b: "2B0000", title: "FFFFFF", accent: "FFD400", text: "FFFFFF", orb: "FF8A00", fx: "3d",     ra) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (  ys: true,  bokeh: false, vig: true },) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    { n: "Concert Violet", type: 3, a: "6A22C4", b: "0A0214", title: "FFE0FF", accent: "FF2D95", text: "F2D9FF", orb: "B24BFF", fx: "neon",   ra) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (  ys: false, bokeh: true,  vig: true },) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    { n: "Nature Vert",    type: 1, a: "0F6B45", b: "020F0A", title: "C8FFB0", accent: "19FF6B", text: "EAFFF0", orb: "19FF6B", fx: "glow",   ra) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (  ys: false, bokeh: true,  vig: true },) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    { n: "Business Bleu",  type: 3, a: "FFFFFF", b: "BFD3FF", title: "0B1B3A", accent: "1E4DFF", text: "0B1B3A", orb: "FFFFFF", fx: "shadow", ra) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (  ys: false, bokeh: false, vig: false }) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (];) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td () Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (var SHAPES = ["Cercle", "Étoile", "Hexagone", "Losange", "Rectangle"];) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (var STK_POS = ["Haut droite", "Haut gauche", "Bas droite", "Bas gauche", "Centre"];) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (var STK_XY = [[0.80, 0.13], [0.20, 0.13], [0.80, 0.62], [0.20, 0.62], [0.50, 0.50]];) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (var BNR_POS = ["Haut (8%)", "Centre-haut (40%)", "Centre-bas (62%)", "Bas (88%)"];) Tj ET
+BT /F1 6.5 Tf 24 502 Td (var BNR_Y = [0.08, 0.40, 0.62, 0.88];) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (var ORB_POS = ["Centre", "Haut", "Bas", "Gauche", "Droite", "Haut gauche", "Haut droite"];) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (var ORB_XY = [[0.5, 0.5], [0.5, 0.2], [0.5, 0.85], [0.15, 0.5], [0.85, 0.5], [0.2, 0.2], [0.8, 0.2]];) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (var BG_TYPES = ["Uni (couleur A)", "Dégradé vertical (A en haut)", "Dégradé horizontal (A à gauche)", "Radial centre (A au centre)", "Radial hau) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (  t (A en haut)"];) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (var ANGLES = ["Bas droite", "Bas gauche", "Haut droite", "Haut gauche"];) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (var EXP_FMT = ["PNG", "JPG"];) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (var EXP_W = [["Taille d'origine", 0], ["1080 px de large", 1080], ["1280 px de large", 1280], ["1500 px de large", 1500], ["1920 px de large", 1) Tj ET
+BT /F1 6.5 Tf 24 437 Td (  920], ["2480 px de large", 2480]];) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td () Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (// blocs de texte : y = position verticale (fraction de la hauteur), sz = taille (fraction de la base)) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (var TB = {) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    title: { label: "Titre",      key: "txtTitle", y: 0.20, sz: 0.115, maxW: 0.92, tr: 20 },) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    sub:   { label: "Sous-titre", key: "txtSub",   y: 0.31, sz: 0.048, maxW: 0.86, tr: 40 },) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    date:  { label: "Date",       key: "txtDate",  y: 0.74, sz: 0.060, maxW: 0.90, tr: 20 },) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    lieu:  { label: "Lieu",       key: "txtLieu",  y: 0.82, sz: 0.046, maxW: 0.90, tr: 20 },) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    foot:  { label: "Bas de page", key: "txtFoot", y: 0.94, sz: 0.030, maxW: 0.92, tr: 20 },) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    free:  { label: "Texte libre", key: "txtFree", y: 0.50, sz: 0.080, maxW: 0.90, tr: 20 }) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (};) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td () Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (var FONT_CANDS = ["Impact", "Arial-Black", "Bahnschrift", "SegoeUI-Black", "SegoeUI-Bold", "SegoeUI-Semibold",) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    "SegoeUI", "Arial-BoldMT", "ArialMT", "ArialNarrow-Bold", "Georgia-Bold", "Verdana-Bold", "Tahoma-Bold",) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    "TrebuchetMS-Bold", "ComicSansMS-Bold", "Cambria-Bold", "Calibri-Bold", "Rockwell-Bold", "Haettenschweiler",) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    "AgencyFB-Bold", "BernardMT-Condensed", "Stencil", "TimesNewRomanPS-BoldMT", "CourierNewPS-BoldMT", "Consolas-Bold"];) Tj ET
+BT /F1 6.5 Tf 24 307 Td () Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (var STYLE_KEYS = ["fontT", "fontB", "colT", "colX", "caps", "fxCol", "fxSize", "fxDist", "fxOpa", "fxDepth", "fxAngle",) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    "fxSh", "fxGl", "fxSt", "bgType", "bgA", "bgB", "kit", "size"];) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td () Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (//  ETAT (sauvegarde dans un fichier de config)) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (// ---------------------------------------------------------------) Tj ET
+endstream
+endobj
+3 0 obj
+<< /Length 4608 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (function makeDefaults() {) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    return {) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (        tab: 0, status: "", winX: null, winY: null,) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (        txtTitle: "SOIRÉE DE GALA", txtSub: "Une nuit inoubliable", txtDate: "Samedi 20 décembre • 20H",) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        txtLieu: "Hôtel Le Palace", txtFoot: "Réservations : 00 00 00 00", txtFree: "TEXTE",) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (        kit: 0, size: 0, cw: "1080", ch: "1350",) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        fontT: "", fontB: "", colT: 2, colX: 0, caps: true, customHex: "FF2D95", customFonts: [],) Tj ET
+BT /F1 6.5 Tf 24 697 Td (        fxCol: 2, fxSize: 20, fxDist: 8, fxOpa: 75, fxDepth: 20, fxAngle: 0, fxSh: true, fxGl: false, fxSt: false,) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (        orbPos: 0, orbSize: 60,) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (        bgType: 3, bgA: 13, bgB: 1, rayN: 16,) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        bnrTxt: "ENTRÉE LIBRE", bnrPos: 3, bnrCol: 2, bnrTxtCol: 1,) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        stkShape: 0, stkPos: 0, stkTxt: "-50%", stkCol: 5, stkTxtCol: 0,) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (        frmCol: 2, frmW: 6,) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (        imgShape: 0, imgSize: 60,) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (        expFmt: 0, expW: 0, expQ: 90, expDir: "",) Tj ET
+BT /F1 6.5 Tf 24 632 Td (        favName: "Mon style", favSel: -1, favs: [],) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        mgLang: "", mgErase: true, mgSubject: true, mgFill: false, mgPad: 6, mgTxt: "",) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (        rtBlur: 14, rtSkin: 1, rtLight: 2, rtCol: 0, rtColOpa: 12, rtMkCol: 6, rtMkOpa: 35) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (var STATE = makeDefaults();) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (var CTRL = {};) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (var ACTION = null;) Tj ET
+BT /F1 6.5 Tf 24 567 Td (var win = null;) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (var pages = [];) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (var tabBtns = [];) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (var statusCtl = null;) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td () Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (var CFG_DIR = new Folder(Folder.userData + "/AfficheExpress");) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (var CFG_FILE = new File(CFG_DIR + "/config.json");) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td () Tj ET
+BT /F1 6.5 Tf 24 502 Td (function loadCfg() {) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (        if (CFG_FILE.exists) {) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (            CFG_FILE.encoding = "UTF-8";) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (            CFG_FILE.open("r");) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (            var s = CFG_FILE.read();) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (            CFG_FILE.close();) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (            var o = eval(s);) Tj ET
+BT /F1 6.5 Tf 24 437 Td (            if (o && typeof o == "object") return o;) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    return null;) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (function saveCfg() {) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (        if (!CFG_DIR.exists) CFG_DIR.create();) Tj ET
+BT /F1 6.5 Tf 24 372 Td (        CFG_FILE.encoding = "UTF-8";) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (        CFG_FILE.open("w");) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (        CFG_FILE.write("(" + STATE.toSource() + ")");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (        CFG_FILE.close();) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (}) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td () Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 307 Td (//  OUTILS) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (function cTID(s) { return charIDToTypeID(s); }) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (function trim(s) { return String(s).replace(/^\s+|\s+$/g, ""); }) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (function px(n) { return new UnitValue(n, "px"); }) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (function u(v) { return (typeof v == "number") ? v : v.as("px"); }) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (function clampInt(v, lo, hi) { v = parseInt(v, 10); if (isNaN(v)) v = lo; return Math.max(lo, Math.min(hi, v)); }) Tj ET
+endstream
+endobj
+4 0 obj
+<< /Length 4475 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (function hex2rgb(h) {) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    h = String(h).replace("#", "");) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    if (h.length == 3) h = h.charAt(0) + h.charAt(0) + h.charAt(1) + h.charAt(1) + h.charAt(2) + h.charAt(2);) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    var n = parseInt(h, 16);) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    if (isNaN(n) || h.length != 6) n = 0xFFFFFF;) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    return [(n >> 16) & 255, (n >> 8) & 255, n & 255];) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (}) Tj ET
+BT /F1 6.5 Tf 24 697 Td (function rgb2color(a) { var c = new SolidColor(); c.rgb.red = a[0]; c.rgb.green = a[1]; c.rgb.blue = a[2]; return c; }) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (function mix(a, b, t) {) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    return [Math.round(a[0] + (b[0] - a[0]) * t), Math.round(a[1] + (b[1] - a[1]) * t), Math.round(a[2] + (b[2] - a[2]) * t)];) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (function palHex(i) {) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    var p = PALETTE[i];) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    if (!p) return "FFFFFF";) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    if (p[1] == "CUSTOM") return STATE.customHex || "FFFFFF";) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    return p[1];) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (}) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (function palRGB(i) { return hex2rgb(palHex(i)); }) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (function baseOf(W, H) { return Math.min(W, H * 0.8); }) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (function docW(doc) { return u(doc.width); }) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (function docH(doc) { return u(doc.height); }) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (function layerW(l) { var b = l.bounds; return u(b[2]) - u(b[0]); }) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td () Tj ET
+BT /F1 6.5 Tf 24 567 Td (function prepText(s, wrap) {) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    s = s.replace(/\s*\|\s*/g, "\r");) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    if (wrap && s.indexOf("\r") < 0 && s.length > 18) {) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (        var mid = Math.floor(s.length / 2), best = -1, i;) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (        for (i = 0; i < s.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (            if (s.charAt(i) == " ") {) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (                if (best < 0 || Math.abs(i - mid) < Math.abs(best - mid)) best = i;) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (            }) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        if (best > 0) s = s.substring(0, best) + "\r" + s.substring(best + 1);) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    return s;) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td () Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (//  POLICES) Tj ET
+BT /F1 6.5 Tf 24 437 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (var FONTS = [];) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (var FONTMAP = {};) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (function loadFonts() {) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (        var n = app.fonts.length, i;) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (        for (i = 0; i < n; i++) {) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (            var f = app.fonts[i];) Tj ET
+BT /F1 6.5 Tf 24 372 Td (            FONTS.push({ n: f.name, p: f.postScriptName });) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (            FONTMAP[f.postScriptName] = f.name;) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (        FONTS.sort(function (a, b) {) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (            var x = a.n.toLowerCase(), y = b.n.toLowerCase();) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (            return x < y ? -1 : (x > y ? 1 : 0);) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (        });) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 307 Td (}) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (function fontList() {) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    var out = [], seen = {}, i, p;) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    for (i = 0; i < FONT_CANDS.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        p = FONT_CANDS[i];) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        if (FONTMAP[p] && !seen[p]) { out.push({ l: FONTMAP[p], p: p }); seen[p] = 1; }) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    }) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Length 4936 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    for (i = 0; i < STATE.customFonts.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (        p = STATE.customFonts[i].p;) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (        if (!seen[p]) { out.push({ l: STATE.customFonts[i].l, p: p }); seen[p] = 1; }) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    if (out.length == 0) out.push({ l: "Arial Gras (défaut)", p: "Arial-BoldMT" });) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    return out;) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (}) Tj ET
+BT /F1 6.5 Tf 24 697 Td (function firstInstalled(list, fallback) {) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    var i;) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    for (i = 0; i < list.length; i++) { if (FONTMAP[list[i]]) return list[i]; }) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    return fallback;) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (function initFontDefaults() {) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    if (!STATE.fontT) STATE.fontT = firstInstalled(["Impact", "Arial-Black", "Bahnschrift", "SegoeUI-Black", "Arial-BoldMT"], "Arial-BoldMT");) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    if (!STATE.fontB) STATE.fontB = firstInstalled(["SegoeUI-Semibold", "SegoeUI-Bold", "Arial-BoldMT", "ArialMT"], "Arial-BoldMT");) Tj ET
+BT /F1 6.5 Tf 24 632 Td (}) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (function pickFont() {) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    if (FONTS.length == 0) { alert("Impossible de lister les polices installées."); return null; }) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    var w = new Window("dialog", "Choisir une police");) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    w.orientation = "column"; w.alignChildren = "fill";) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    var e = w.add("edittext", undefined, ""); e.preferredSize.width = 360;) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    var lb = w.add("listbox", undefined, []); lb.preferredSize = [360, 300];) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    w.add("statictext", undefined, "Tape pour filtrer. Double-clic pour choisir.");) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    var shown = [];) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    function fill() {) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (        lb.removeAll(); shown = [];) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (        var q = e.text.toLowerCase(), i;) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (        for (i = 0; i < FONTS.length && shown.length < 400; i++) {) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (            if (q == "" || FONTS[i].n.toLowerCase().indexOf(q) >= 0) { shown.push(FONTS[i]); lb.add("item", FONTS[i].n); }) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        if (lb.items.length) lb.selection = 0;) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    e.onChanging = fill;) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    fill();) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    lb.onDoubleClick = function () { w.close(1); };) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    var g = w.add("group"); g.alignment = "right";) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    g.add("button", undefined, "Choisir", { name: "ok" });) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    g.add("button", undefined, "Annuler", { name: "cancel" });) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    if (w.show() == 1 && lb.selection) return shown[lb.selection.index];) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    return null;) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (}) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td () Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (//  PRIMITIVES PHOTOSHOP : formes, texte, styles) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (function ellipsePts(cx, cy, rx, ry, n) {) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    var a = [], i, t;) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    for (i = 0; i < n; i++) { t = 2 * Math.PI * i / n; a.push([cx + rx * Math.cos(t), cy + ry * Math.sin(t)]); }) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    return a;) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (}) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (function starPts(cx, cy, r, n) {) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    var a = [], i, t, rr;) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    for (i = 0; i < n * 2; i++) {) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (        t = -Math.PI / 2 + Math.PI * i / n;) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (        rr = (i % 2 == 0) ? r : r * 0.45;) Tj ET
+BT /F1 6.5 Tf 24 307 Td (        a.push([cx + rr * Math.cos(t), cy + rr * Math.sin(t)]);) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    return a;) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (function polyPts(cx, cy, r, n) {) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    var a = [], i, t;) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    for (i = 0; i < n; i++) { t = -Math.PI / 2 + 2 * Math.PI * i / n; a.push([cx + r * Math.cos(t), cy + r * Math.sin(t)]); }) Tj ET
+endstream
+endobj
+6 0 obj
+<< /Length 4451 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    return a;) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (}) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (function rectPts(x0, y0, x1, y1) { return [[x0, y0], [x1, y0], [x1, y1], [x0, y1]]; }) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td () Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (function shapePts(kind, cx, cy, rx, ry) {) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    if (kind == 0) return ellipsePts(cx, cy, rx, ry, 96);) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    if (kind == 1) return starPts(cx, cy, rx * 1.1, 5);) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    if (kind == 2) return polyPts(cx, cy, rx, 6);) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    if (kind == 3) return polyPts(cx, cy, rx * 1.1, 4);) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    return rectPts(cx - rx * 1.2, cy - ry * 0.75, cx + rx * 1.2, cy + ry * 0.75);) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td () Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (function makeShape(doc, kind, cx, cy, r, rgb, name) {) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    doc.selection.select(shapePts(kind, cx, cy, r, r));) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    l.name = name;) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    doc.selection.fill(rgb2color(rgb));) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td () Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (function sendToBottom(doc, l) {) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 567 Td (        var last = doc.layers[doc.layers.length - 1];) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (        try { l.move(last, ElementPlacement.PLACEAFTER); }) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (        catch (e1) { l.move(last, ElementPlacement.PLACEBEFORE); }) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    } catch (e2) {}) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td () Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (function addText(doc, content, o) {) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (    var W = docW(doc), H = docH(doc);) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    var cx = (o.cx != null) ? o.cx : W / 2;) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    l.kind = LayerKind.TEXT;) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    l.name = o.name;) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    var t = l.textItem;) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    t.kind = TextType.POINTTEXT;) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    t.contents = content;) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    if (o.font) { try { t.font = o.font; } catch (e1) {} }) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    t.size = px(o.size);) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    t.color = rgb2color(o.rgb);) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    t.justification = Justification.CENTER;) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    try { t.capitalization = o.caps ? TextCase.ALLCAPS : TextCase.NORMAL; } catch (e2) {}) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    if (o.tracking != null) { try { t.tracking = o.tracking; } catch (e3) {} }) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    t.position = [px(cx), px(o.y)];) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    var maxW = o.maxWpx ? o.maxWpx : W * (o.maxW || 0.9);) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    var sz = o.size, g = 0;) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    while (layerW(l) > maxW && g < 60) { sz = sz * 0.94; t.size = px(sz); g++; }) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    var b = l.bounds;) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    var bx = (u(b[0]) + u(b[2])) / 2, by = (u(b[1]) + u(b[3])) / 2;) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    l.translate(px(cx - bx), px(o.y - by));) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (}) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td () Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (function addBlock(doc, kind, over) {) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    over = over || {};) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    var d = TB[kind];) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    var W = docW(doc), H = docH(doc), base = baseOf(W, H);) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    var raw = trim(STATE[d.key]);) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    if (raw === "") throw new Error("Le champ « " + d.label + " » est vide.");) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    var big = (kind == "title" || kind == "free");) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    var txt = prepText(raw, kind == "title" || kind == "sub");) Tj ET
+endstream
+endobj
+7 0 obj
+<< /Length 5111 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    var rgb = over.rgb ? over.rgb : palRGB(kind == "title" ? STATE.colT : STATE.colX);) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    return addText(doc, txt, {) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (        name: d.label, size: base * d.sz, y: H * (over.y != null ? over.y : d.y), rgb: rgb,) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (        font: big ? STATE.fontT : STATE.fontB, caps: big ? !!STATE.caps : false, maxW: d.maxW, tracking: d.tr) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (}) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td () Tj ET
+BT /F1 6.5 Tf 24 697 Td (// ---- styles de calque (Action Manager) ----) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (function colorDesc(rgb) {) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    var c = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    c.putDouble(cTID("Rd  "), rgb[0]);) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    c.putDouble(cTID("Grn "), rgb[1]);) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    c.putDouble(cTID("Bl  "), rgb[2]);) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    return c;) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (}) Tj ET
+BT /F1 6.5 Tf 24 632 Td (function applyStyle(o) {) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    var d = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    var r = new ActionReference();) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    r.putProperty(cTID("Prpr"), cTID("Lefx"));) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    r.putEnumerated(cTID("Lyr "), cTID("Ordn"), cTID("Trgt"));) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    d.putReference(cTID("null"), r);) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    var fx = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    fx.putUnitDouble(cTID("Scl "), cTID("#Prc"), 100);) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    if (o.shadow) {) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (        var s = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (        s.putBoolean(cTID("enab"), true);) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (        s.putEnumerated(cTID("Md  "), cTID("BlnM"), cTID("Mltp"));) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (        s.putObject(cTID("Clr "), cTID("RGBC"), colorDesc(o.shadow.rgb));) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (        s.putUnitDouble(cTID("Opct"), cTID("#Prc"), o.shadow.op);) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (        s.putBoolean(cTID("uglg"), false);) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        s.putUnitDouble(cTID("lagl"), cTID("#Ang"), 120);) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        s.putUnitDouble(cTID("Dstn"), cTID("#Pxl"), o.shadow.dist);) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        s.putUnitDouble(cTID("Ckmt"), cTID("#Pxl"), 0);) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (        s.putUnitDouble(cTID("blur"), cTID("#Pxl"), o.shadow.blur);) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (        s.putUnitDouble(cTID("Nose"), cTID("#Prc"), 0);) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (        s.putBoolean(cTID("AntA"), false);) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (        fx.putObject(cTID("DrSh"), cTID("DrSh"), s);) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    if (o.glow) {) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        var g = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        g.putBoolean(cTID("enab"), true);) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (        g.putEnumerated(cTID("Md  "), cTID("BlnM"), cTID("Scrn"));) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (        g.putObject(cTID("Clr "), cTID("RGBC"), colorDesc(o.glow.rgb));) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (        g.putUnitDouble(cTID("Opct"), cTID("#Prc"), o.glow.op);) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (        g.putEnumerated(cTID("GlwT"), cTID("BETE"), cTID("SfBL"));) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (        g.putUnitDouble(cTID("Ckmt"), cTID("#Pxl"), 0);) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (        g.putUnitDouble(cTID("blur"), cTID("#Pxl"), o.glow.size);) Tj ET
+BT /F1 6.5 Tf 24 372 Td (        g.putUnitDouble(cTID("Nose"), cTID("#Prc"), 0);) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (        g.putUnitDouble(cTID("ShdN"), cTID("#Prc"), 0);) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (        g.putBoolean(cTID("AntA"), false);) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (        fx.putObject(cTID("OrGl"), cTID("OrGl"), g);) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    if (o.stroke) {) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (        var st = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (        st.putBoolean(cTID("enab"), true);) Tj ET
+BT /F1 6.5 Tf 24 307 Td (        st.putEnumerated(cTID("Styl"), cTID("FStl"), cTID("OutF"));) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (        st.putEnumerated(cTID("PntT"), cTID("FrFl"), cTID("SClr"));) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (        st.putEnumerated(cTID("Md  "), cTID("BlnM"), cTID("Nrml"));) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (        st.putUnitDouble(cTID("Opct"), cTID("#Prc"), 100);) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        st.putUnitDouble(cTID("Sz  "), cTID("#Pxl"), o.stroke.size);) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        st.putObject(cTID("Clr "), cTID("RGBC"), colorDesc(o.stroke.rgb));) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (        fx.putObject(cTID("FrFX"), cTID("FrFX"), st);) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Length 4477 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    d.putObject(cTID("T   "), cTID("Lefx"), fx);) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    executeAction(cTID("setd"), d, DialogModes.NO);) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (function clearStyle() {) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    var d = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    var r = new ActionReference();) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    r.putProperty(cTID("Prpr"), cTID("Lefx"));) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    r.putEnumerated(cTID("Lyr "), cTID("Ordn"), cTID("Trgt"));) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    d.putReference(cTID("null"), r);) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    executeAction(cTID("Dlt "), d, DialogModes.NO);) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td () Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (// ---- texte 3D par extrusion (copies decalees) ----) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (function extrude(doc, layer, depth, dirIdx, rgbDark, withShadow) {) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    var dirs = [[1, 1], [-1, 1], [1, -1], [-1, -1]];) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    var dir = dirs[dirIdx] || dirs[0];) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    var copies = [], i, name = layer.name;) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    depth = Math.max(1, Math.round(depth));) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    for (i = depth; i >= 1; i--) {) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (        var c = layer.duplicate();) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (        c.name = name + " 3D " + i;) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (        try { c.textItem.color = rgb2color(rgbDark); } catch (e1) {}) Tj ET
+BT /F1 6.5 Tf 24 567 Td (        c.translate(px(dir[0] * i), px(dir[1] * i));) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (        c.move(layer, ElementPlacement.PLACEAFTER);) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (        copies.push(c);) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    if (withShadow && copies.length) {) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (        try {) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (            doc.activeLayer = copies[0];) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (            applyStyle({ shadow: { rgb: [0, 0, 0], op: 65, dist: Math.round(depth * 0.6), blur: Math.round(depth * 0.9) } });) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        } catch (e2) {}) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (        var g = doc.layerSets.add();) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (        g.name = name + " (3D)";) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (        for (i = 0; i < copies.length; i++) copies[i].move(g, ElementPlacement.INSIDE);) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (        layer.move(g, ElementPlacement.INSIDE);) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (        doc.activeLayer = g;) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        return g;) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    } catch (e3) {}) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    return layer;) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td () Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (//  FONDS, AMBIANCES) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 372 Td (function buildBackground(doc, type, a, b) {) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    var W = docW(doc), H = docH(doc), N = 64, i, t;) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    l.name = "Fond";) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    doc.selection.selectAll();) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    doc.selection.fill(rgb2color(type >= 3 ? b : a));) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    if (type == 0) { sendToBottom(doc, l); return l; }) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    if (type == 1) {) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (        for (i = 0; i < N; i++) {) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (            t = i / (N - 1);) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (            doc.selection.select(rectPts(0, H * i / N, W, H * (i + 1) / N + 1));) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (            doc.selection.fill(rgb2color(mix(a, b, t)));) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    } else if (type == 2) {) Tj ET
+endstream
+endobj
+9 0 obj
+<< /Length 4570 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (        for (i = 0; i < N; i++) {) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (            t = i / (N - 1);) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (            doc.selection.select(rectPts(W * i / N, 0, W * (i + 1) / N + 1, H));) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (            doc.selection.fill(rgb2color(mix(a, b, t)));) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    } else {) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        var cy = (type == 4) ? H * 0.28 : H * 0.5;) Tj ET
+BT /F1 6.5 Tf 24 697 Td (        for (i = 0; i < N; i++) {) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (            var s = 1 - i / N;) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (            doc.selection.select(ellipsePts(W / 2, cy, W * 0.95 * s, H * 0.70 * s, 72));) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (            doc.selection.fill(rgb2color(mix(a, b, s)));) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    doc.activeLayer = l;) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    var rad = (type == 1) ? H / N : (type == 2 ? W / N : Math.min(W, H) * 0.7 / N);) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    try { l.applyGaussianBlur(Math.max(1, rad * 1.1)); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    sendToBottom(doc, l);) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td () Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (function addRays(doc, rgb, n, opacity) {) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    var W = docW(doc), H = docH(doc);) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    var cx = W / 2, cy = H * 0.40, R = Math.sqrt(W * W + H * H) * 1.5, i;) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    l.name = "Rayons";) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    var col = rgb2color(rgb);) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    for (i = 0; i < n; i++) {) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (        var a0 = 2 * Math.PI * (2 * i) / (2 * n), a1 = 2 * Math.PI * (2 * i + 1) / (2 * n);) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (        doc.selection.select([[cx, cy], [cx + R * Math.cos(a0), cy + R * Math.sin(a0)], [cx + R * Math.cos(a1), cy + R * Math.sin(a1)]]);) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        doc.selection.fill(col, ColorBlendMode.NORMAL, opacity, false);) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td () Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (function addOrb(doc, rgb, fx, fy, sizePct) {) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    var W = docW(doc), H = docH(doc), base = baseOf(W, H);) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    var r = base * (sizePct / 100) * 0.55;) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    var cx = W * fx, cy = H * fy;) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    l.name = "Lueur";) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    doc.selection.select(ellipsePts(cx, cy, r, r, 72), SelectionType.REPLACE, r * 0.6, true);) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    doc.selection.fill(rgb2color(rgb));) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    doc.selection.select(ellipsePts(cx, cy, r * 0.35, r * 0.35, 48), SelectionType.REPLACE, r * 0.4, true);) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    doc.selection.fill(rgb2color(mix(rgb, [255, 255, 255], 0.7)));) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    l.blendMode = BlendMode.SCREEN;) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (}) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td () Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (function addVignette(doc) {) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    var W = docW(doc), H = docH(doc);) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    l.name = "Vignette";) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    doc.selection.select(ellipsePts(W / 2, H / 2, W * 0.62, H * 0.62, 72), SelectionType.REPLACE, Math.min(W, H) * 0.25, true);) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    doc.selection.invert();) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    doc.selection.fill(rgb2color([0, 0, 0]));) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    l.opacity = 70;) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (}) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Length 4796 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td () Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (function addBokeh(doc, rgb) {) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    var W = docW(doc), H = docH(doc), base = baseOf(W, H), i;) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    l.name = "Bokeh";) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    for (i = 0; i < 36; i++) {) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        var r = base * (0.008 + Math.random() * 0.04);) Tj ET
+BT /F1 6.5 Tf 24 697 Td (        var x = Math.random() * W, y = Math.random() * H;) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (        var col = (i % 3 == 0) ? mix(rgb, [255, 255, 255], 0.6) : rgb;) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (        doc.selection.select(ellipsePts(x, y, r, r, 36), SelectionType.REPLACE, r * 0.45, true);) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        doc.selection.fill(rgb2color(col), ColorBlendMode.NORMAL, 20 + Math.round(Math.random() * 50), false);) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    l.blendMode = BlendMode.SCREEN;) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 632 Td (}) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td () Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (function addBanner(doc, txt, yFrac, colRGB, txtRGB) {) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    var W = docW(doc), H = docH(doc), base = baseOf(W, H);) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    var h = Math.round(base * 0.085), y = H * yFrac;) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    doc.selection.select(rectPts(0, y - h / 2, W, y + h / 2));) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    l.name = "Bandeau";) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    doc.selection.fill(rgb2color(colRGB));) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    addText(doc, txt, { name: "Texte bandeau", size: h * 0.5, y: y, rgb: txtRGB, font: STATE.fontT, caps: true, maxWpx: W * 0.9, tracking: 60 })) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (  ;) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (}) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td () Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (function placeFile(f) {) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    var d = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    d.putPath(cTID("null"), f);) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    d.putEnumerated(cTID("FTcs"), cTID("QCSt"), cTID("Qcsa"));) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    var o = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    o.putUnitDouble(cTID("Hrzn"), cTID("#Pxl"), 0);) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    o.putUnitDouble(cTID("Vrtc"), cTID("#Pxl"), 0);) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    d.putObject(cTID("Ofst"), cTID("Ofst"), o);) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    executeAction(cTID("Plc "), d, DialogModes.NO);) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    return app.activeDocument.activeLayer;) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (}) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td () Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (//  EFFETS SUR UN TEXTE (utilise par les kits)) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (function applyFxKind(doc, l, kind, accent, titleRGB, base) {) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    var k = base / 1080;) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    doc.activeLayer = l;) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    if (kind == "3d") {) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (        extrude(doc, l, Math.max(4, Math.round(base * 0.011)), 0, mix(titleRGB, [0, 0, 0], 0.65), true);) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    } else if (kind == "neon") {) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (        try { l.textItem.color = rgb2color(mix(accent, [255, 255, 255], 0.75)); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (        applyStyle({) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (            glow: { rgb: accent, op: 100, size: Math.round(30 * k) },) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (            stroke: { rgb: accent, size: Math.max(1, Math.round(2 * k)) }) Tj ET
+BT /F1 6.5 Tf 24 307 Td (        });) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    } else if (kind == "glow") {) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (        applyStyle({ glow: { rgb: accent, op: 80, size: Math.round(26 * k) } });) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    } else {) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        applyStyle({ shadow: { rgb: [0, 0, 0], op: 70, dist: Math.max(2, Math.round(8 * k)), blur: Math.max(2, Math.round(10 * k)) } });) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (}) Tj ET
+endstream
+endobj
+11 0 obj
+<< /Length 4762 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td () Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (//  EXPORT) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (function resolveExportDir(doc) {) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    var f = null;) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    if (trim(STATE.expDir) != "") f = new Folder(trim(STATE.expDir));) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    else { try { if (doc) f = doc.path; } catch (e) {} }) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    if (!f) f = new Folder(Folder.desktop + "/AfficheExpress");) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    if (!f.exists) f.create();) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    return f;) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (function exportOne(doc, fmt, w, q, folder) {) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    var W = docW(doc), H = docH(doc);) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    var tw = (w > 0) ? w : Math.round(W);) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    var th = Math.round(H * tw / W);) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    var base = String(doc.name).replace(/\.[^\.]+$/, "").replace(/[^\w\-\.]+/g, "_");) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    var ext = (fmt == 1) ? ".jpg" : ".png";) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    var file = new File(folder + "/" + base + (w > 0 ? "_" + tw + "px" : "") + ext);) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    var dup = doc.duplicate();) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (        try { if (dup.mode != DocumentMode.RGB) dup.changeMode(ChangeMode.RGB); } catch (e1) {}) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (        try { dup.bitsPerChannel = BitsPerChannelType.EIGHT; } catch (e2) {}) Tj ET
+BT /F1 6.5 Tf 24 567 Td (        if (tw != Math.round(W)) {) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (            dup.resizeImage(px(tw), px(th), dup.resolution, (tw < W) ? ResampleMethod.BICUBICSHARPER : ResampleMethod.BICUBICSMOOTHER);) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (        if (fmt == 1) {) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (            dup.flatten();) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (            var jo = new JPEGSaveOptions();) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (            jo.quality = Math.max(1, Math.min(12, Math.round(q * 12 / 100)));) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (            jo.embedColorProfile = true;) Tj ET
+BT /F1 6.5 Tf 24 502 Td (            jo.formatOptions = FormatOptions.STANDARDBASELINE;) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (            jo.matte = MatteType.NONE;) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (            dup.saveAs(file, jo, true, Extension.LOWERCASE);) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (        } else {) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (            var po = new PNGSaveOptions();) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (            po.compression = 6;) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (            po.interlaced = false;) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (            dup.saveAs(file, po, true, Extension.LOWERCASE);) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    } finally {) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (        dup.close(SaveOptions.DONOTSAVECHANGES);) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (        app.activeDocument = doc;) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    return file;) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (}) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td () Tj ET
+BT /F1 6.5 Tf 24 372 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (//  ACTIONS (declenchees par les boutons)) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (function needDoc() {) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    if (app.documents.length == 0) throw new Error("Aucun document ouvert. Crée d'abord une affiche (onglet Affiche).");) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    return app.activeDocument;) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (}) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (function withDoc(label, fn) {) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    $.global.AE_JOB = function () { fn(doc); };) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    doc.suspendHistory(label, "AE_JOB()");) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (function createDoc() {) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    var s = SIZES[STATE.size], w = s[1], h = s[2], res = s[3];) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    if (!w) { w = clampInt(STATE.cw, 200, 12000); h = clampInt(STATE.ch, 200, 12000); res = 72; }) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Length 4715 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    return app.documents.add(px(w), px(h), res, "Affiche", NewDocumentMode.RGB, DocumentFill.TRANSPARENT);) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (}) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td () Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (var ACTIONS = {};) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td () Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (ACTIONS.newdoc = function () {) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    var d = createDoc();) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    STATE.status = "OK : document créé (" + Math.round(docW(d)) + " x " + Math.round(docH(d)) + " px).";) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (};) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td () Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (ACTIONS.poster = function () {) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    var kit = KITS[STATE.kit] || KITS[0];) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    var doc = createDoc();) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    var W = docW(doc), H = docH(doc), base = baseOf(W, H);) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    var cTitle = hex2rgb(kit.title), cAcc = hex2rgb(kit.accent), cTxt = hex2rgb(kit.text);) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    buildBackground(doc, kit.type, hex2rgb(kit.a), hex2rgb(kit.b));) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    if (kit.rays) addRays(doc, cAcc, 18, 10);) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    addOrb(doc, hex2rgb(kit.orb), 0.5, 0.26, 75);) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    if (kit.bokeh) addBokeh(doc, cAcc);) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    if (kit.vig) addVignette(doc);) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    var title = addBlock(doc, "title", { rgb: cTitle });) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    applyFxKind(doc, title, kit.fx, cAcc, cTitle, base);) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    addBlock(doc, "sub", { rgb: cTxt });) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    addBlock(doc, "date", { rgb: cAcc });) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    addBlock(doc, "lieu", { rgb: cTxt });) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    addBlock(doc, "foot", { rgb: mix(cTxt, hex2rgb(kit.a), 0.35) });) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    STATE.status = "OK : affiche « " + kit.n + " » générée.";) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (};) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td () Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (function defText(kind) {) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (    ACTIONS[kind] = function () {) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        withDoc("Ajouter " + TB[kind].label, function (doc) { addBlock(doc, kind); });) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        STATE.status = "OK : « " + TB[kind].label + " » ajouté.";) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (defText("title"); defText("sub"); defText("date"); defText("lieu"); defText("foot"); defText("free");) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td () Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (ACTIONS.free3d = function () {) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    withDoc("Texte 3D", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        var base = baseOf(docW(doc), docH(doc));) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        var l = addBlock(doc, "free");) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (        var col = palRGB(STATE.colT);) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (        extrude(doc, l, STATE.fxDepth * base / 1080, STATE.fxAngle, mix(col, [0, 0, 0], 0.65), true);) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    STATE.status = "OK : texte 3D ajouté.";) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (};) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td () Tj ET
+BT /F1 6.5 Tf 24 372 Td (ACTIONS.banner = function () {) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    var txt = prepText(trim(STATE.bnrTxt), false);) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    if (txt === "") throw new Error("Le texte du bandeau est vide.");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    withDoc("Ajouter un bandeau", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (        addBanner(doc, txt, BNR_Y[STATE.bnrPos] || 0.62, palRGB(STATE.bnrCol), palRGB(STATE.bnrTxtCol));) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    STATE.status = "OK : bandeau ajouté.";) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (};) Tj ET
+BT /F1 6.5 Tf 24 307 Td () Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (ACTIONS.sticker = function () {) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    withDoc("Ajouter un sticker", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (        var W = docW(doc), H = docH(doc), base = baseOf(W, H);) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        var xy = STK_XY[STATE.stkPos] || STK_XY[0];) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        var cx = W * xy[0], cy = H * xy[1], r = base * 0.13;) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (        makeShape(doc, STATE.stkShape, cx, cy, r, palRGB(STATE.stkCol), "Sticker");) Tj ET
+endstream
+endobj
+13 0 obj
+<< /Length 4882 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (        var txt = prepText(trim(STATE.stkTxt), false);) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (        if (txt !== "") {) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (            addText(doc, txt, { name: "Texte sticker", size: r * 0.55, y: cy, cx: cx, rgb: palRGB(STATE.stkTxtCol), font: STATE.fontT, caps: tru) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (  e, maxWpx: r * 1.5, tracking: 0 });) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    STATE.status = "OK : sticker ajouté.";) Tj ET
+BT /F1 6.5 Tf 24 697 Td (};) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td () Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (ACTIONS.frame = function () {) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    withDoc("Ajouter un cadre", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        var W = docW(doc), H = docH(doc), base = baseOf(W, H);) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (        var m = base * 0.035;) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (        doc.selection.select(rectPts(m, m, W - m, H - m));) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (        var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 632 Td (        l.name = "Cadre";) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        doc.selection.stroke(rgb2color(palRGB(STATE.frmCol)), Math.max(1, Math.round(STATE.frmW * base / 1080)), StrokeLocation.CENTER, ColorBle) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (  ndMode.NORMAL, 100, false);) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (        doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    STATE.status = "OK : cadre ajouté.";) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (};) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td () Tj ET
+BT /F1 6.5 Tf 24 567 Td (ACTIONS.imgshape = function () {) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    var f = File.openDialog("Choisir une image", "Images:*.jpg;*.jpeg;*.png;*.psd;*.tif;*.tiff;*.bmp");) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    if (!f) { STATE.status = "Annulé."; return; }) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    $.global.AE_JOB = function () {) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (        var W = docW(doc), H = docH(doc), base = baseOf(W, H);) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (        var r = base * STATE.imgSize / 200;) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        var shape = makeShape(doc, STATE.imgShape, W / 2, H / 2, r, [255, 255, 255], "Forme image");) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        var sb = shape.bounds;) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        var sw = u(sb[2]) - u(sb[0]), sh = u(sb[3]) - u(sb[1]);) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (        var scx = (u(sb[0]) + u(sb[2])) / 2, scy = (u(sb[1]) + u(sb[3])) / 2;) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (        doc.activeLayer = shape;) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (        var img = placeFile(f);) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (        var ib = img.bounds;) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (        var iw = u(ib[2]) - u(ib[0]), ih = u(ib[3]) - u(ib[1]);) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (        var sc = Math.max(sw / iw, sh / ih) * 100;) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        img.resize(sc, sc, AnchorPosition.MIDDLECENTER);) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        ib = img.bounds;) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (        img.translate(px(scx - (u(ib[0]) + u(ib[2])) / 2), px(scy - (u(ib[1]) + u(ib[3])) / 2));) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (        img.grouped = true;) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    doc.suspendHistory("Image dans une forme", "AE_JOB()");) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    STATE.status = "OK : image placée dans la forme.";) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (};) Tj ET
+BT /F1 6.5 Tf 24 372 Td () Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (ACTIONS.importimg = function () {) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    var f = File.openDialog("Choisir une image à importer", "Images:*.jpg;*.jpeg;*.png;*.psd;*.tif;*.tiff;*.bmp");) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    if (!f) { STATE.status = "Annulé."; return; }) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    $.global.AE_JOB = function () { placeFile(f); };) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    doc.suspendHistory("Importer une image", "AE_JOB()");) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    STATE.status = "OK : image importée.";) Tj ET
+BT /F1 6.5 Tf 24 307 Td (};) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td () Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (// ---- effets sur le calque actif ----) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (function fxParams(doc) {) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    var W = docW(doc), H = docH(doc), k = baseOf(W, H) / 1080;) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    return { k: k, S: Math.max(1, Math.round(STATE.fxSize * k)), D: Math.round(STATE.fxDist * k), O: STATE.fxOpa, rgb: palRGB(STATE.fxCol) };) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (}) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Length 4921 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (ACTIONS.fxapply = function () {) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    if (!STATE.fxSh && !STATE.fxGl && !STATE.fxSt) throw new Error("Coche au moins un effet (ombre, lueur ou contour).");) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    withDoc("Effets de calque", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (        var p = fxParams(doc), o = {};) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        if (STATE.fxSh) o.shadow = { rgb: [0, 0, 0], op: p.O, dist: p.D, blur: p.S };) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (        if (STATE.fxGl) o.glow = { rgb: p.rgb, op: p.O, size: p.S };) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        if (STATE.fxSt) o.stroke = { rgb: p.rgb, size: Math.max(1, Math.round(p.S * 0.25)) };) Tj ET
+BT /F1 6.5 Tf 24 697 Td (        applyStyle(o);) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    STATE.status = "OK : effets appliqués au calque actif.";) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (};) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (ACTIONS.fxneon = function () {) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    withDoc("Effet néon", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (        var p = fxParams(doc), l = doc.activeLayer;) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (        if (l.kind == LayerKind.TEXT) l.textItem.color = rgb2color(mix(p.rgb, [255, 255, 255], 0.75));) Tj ET
+BT /F1 6.5 Tf 24 632 Td (        applyStyle({ glow: { rgb: p.rgb, op: 100, size: Math.round(p.S * 1.5) }, stroke: { rgb: p.rgb, size: Math.max(1, Math.round(p.k * 2)) } ) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (  });) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    STATE.status = "OK : effet néon appliqué.";) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (};) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (ACTIONS.fxclear = function () {) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    withDoc("Retirer les effets", function (doc) { clearStyle(); });) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    STATE.status = "OK : effets retirés du calque actif.";) Tj ET
+BT /F1 6.5 Tf 24 567 Td (};) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (ACTIONS.fx3d = function () {) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    withDoc("Texte 3D", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (        var l = doc.activeLayer;) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (        if (l.kind != LayerKind.TEXT) throw new Error("Sélectionne un calque de texte pour l'extruder.");) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (        var base = baseOf(docW(doc), docH(doc));) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (        var col = [255, 255, 255];) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        try { var c = l.textItem.color.rgb; col = [Math.round(c.red), Math.round(c.green), Math.round(c.blue)]; } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        extrude(doc, l, STATE.fxDepth * base / 1080, STATE.fxAngle, mix(col, [0, 0, 0], 0.65), true);) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    STATE.status = "OK : texte extrudé en 3D.";) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (};) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td () Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (// ---- ambiances ----) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (ACTIONS.orb = function () {) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    withDoc("Orbe lumineux", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        var xy = ORB_XY[STATE.orbPos] || ORB_XY[0];) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        addOrb(doc, palRGB(STATE.fxCol), xy[0], xy[1], STATE.orbSize);) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    STATE.status = "OK : orbe lumineux ajouté.";) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (};) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (ACTIONS.vignette = function () {) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    withDoc("Vignette", function (doc) { addVignette(doc); });) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    STATE.status = "OK : vignette ajoutée.";) Tj ET
+BT /F1 6.5 Tf 24 372 Td (};) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (ACTIONS.bokeh = function () {) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    withDoc("Bokeh", function (doc) { addBokeh(doc, palRGB(STATE.fxCol)); });) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    STATE.status = "OK : bokeh ajouté.";) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (};) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td () Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (// ---- fond ----) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (ACTIONS.bg = function () {) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    withDoc("Fond", function (doc) { buildBackground(doc, STATE.bgType, palRGB(STATE.bgA), palRGB(STATE.bgB)); });) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    STATE.status = "OK : fond appliqué (placé sous tous les calques).";) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (};) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (ACTIONS.rays = function () {) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    withDoc("Rayons", function (doc) { addRays(doc, palRGB(STATE.bgA), STATE.rayN, 12); });) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    STATE.status = "OK : rayons ajoutés.";) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (};) Tj ET
+endstream
+endobj
+15 0 obj
+<< /Length 4374 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td () Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (// ---- export ----) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (ACTIONS.doexport = function () {) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    var folder = resolveExportDir(doc);) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    var f = exportOne(doc, STATE.expFmt, EXP_W[STATE.expW][1], STATE.expQ, folder);) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    STATE.status = "OK : exporté -> " + f.fsName;) Tj ET
+BT /F1 6.5 Tf 24 697 Td (};) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (ACTIONS.pack = function () {) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    var folder = resolveExportDir(doc);) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    exportOne(doc, 0, 0, 90, folder);) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    exportOne(doc, 0, 1080, 90, folder);) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    exportOne(doc, 1, 1080, 90, folder);) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    STATE.status = "OK : pack de 3 fichiers exporté dans " + folder.fsName;) Tj ET
+BT /F1 6.5 Tf 24 632 Td (};) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (ACTIONS.opendir = function () {) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    var doc = (app.documents.length > 0) ? app.activeDocument : null;) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    var f = resolveExportDir(doc);) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    f.execute();) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    STATE.status = "Dossier ouvert : " + f.fsName;) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (};) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td () Tj ET
+BT /F1 6.5 Tf 24 567 Td (// ---- polices ----) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (function defPick(key) {) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    ACTIONS["pick" + key] = function () {) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (        var f = pickFont();) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (        if (!f) { STATE.status = "Annulé."; return; }) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (        var i, found = false;) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (        for (i = 0; i < STATE.customFonts.length; i++) { if (STATE.customFonts[i].p == f.p) found = true; }) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        if (!found) STATE.customFonts.push({ l: f.n, p: f.p });) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        STATE[key] = f.p;) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        STATE.status = "OK : police « " + f.n + " » sélectionnée.";) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (defPick("fontT"); defPick("fontB");) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td () Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (// ---- favoris ----) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (ACTIONS.favsave = function () {) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    var name = trim(STATE.favName);) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    if (name === "") throw new Error("Donne un nom à ton style.");) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    var v = {}, i;) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    for (i = 0; i < STYLE_KEYS.length; i++) v[STYLE_KEYS[i]] = STATE[STYLE_KEYS[i]];) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    STATE.favs.push({ n: name, v: v });) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    STATE.favSel = STATE.favs.length - 1;) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    STATE.status = "OK : style « " + name + " » enregistré.";) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (};) Tj ET
+BT /F1 6.5 Tf 24 372 Td (ACTIONS.favapply = function () {) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    var f = STATE.favs[STATE.favSel];) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    if (!f) throw new Error("Sélectionne un style dans la liste.");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    var k;) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    for (k in f.v) STATE[k] = f.v[k];) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    STATE.status = "OK : style « " + f.n + " » appliqué.";) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (};) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (ACTIONS.favdel = function () {) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    var f = STATE.favs[STATE.favSel];) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    if (!f) throw new Error("Sélectionne un style dans la liste.");) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    STATE.favs.splice(STATE.favSel, 1);) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    STATE.favSel = -1;) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    STATE.status = "OK : style supprimé.";) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (};) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (ACTIONS.reset = function () {) Tj ET
+endstream
+endobj
+16 0 obj
+<< /Length 4969 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    if (!confirm("Réinitialiser tous les réglages et favoris ?")) { STATE.status = "Annulé."; return; }) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    var x = STATE.winX, y = STATE.winY;) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    STATE = makeDefaults();) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    STATE.winX = x; STATE.winY = y;) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    initFontDefaults();) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    STATE.status = "OK : réglages réinitialisés.";) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (};) Tj ET
+BT /F1 6.5 Tf 24 697 Td () Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (//  OUTILS COMMUNS SELECTION / MASQUE / REMPLISSAGE) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (function sTID(s) { return stringIDToTypeID(s); }) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (function hasSelection(doc) {) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    try { var b = doc.selection.bounds; return (u(b[2]) - u(b[0])) > 0; } catch (e) { return false; }) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (}) Tj ET
+BT /F1 6.5 Tf 24 632 Td (function needSel(doc) {) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    if (!hasSelection(doc)) throw new Error("Sélectionne d'abord la zone (lasso ou sélection rapide), puis clique.");) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (}) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (function selBox(doc) {) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    var b = doc.selection.bounds;) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    return { x: u(b[0]), y: u(b[1]), w: u(b[2]) - u(b[0]), h: u(b[3]) - u(b[1]) };) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (}) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (function selectSubject() { executeAction(sTID("autoCutout"), new ActionDescriptor(), DialogModes.NO); }) Tj ET
+BT /F1 6.5 Tf 24 567 Td (function layerMask(reveal) {) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    var x = new ActionDescriptor(), r = new ActionReference();) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    r.putClass(cTID("Chnl"));) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    x.putReference(cTID("Nw  "), r);) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    var q = new ActionReference();) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (    q.putEnumerated(cTID("Chnl"), cTID("Chnl"), cTID("Msk "));) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (    x.putReference(cTID("At  "), q);) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (    x.putEnumerated(cTID("Usng"), cTID("UsrM"), reveal ? cTID("RvlS") : cTID("Hd  "));) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    executeAction(cTID("Mk  "), x, DialogModes.NO);) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (}) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (function contentAwareFill() {) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    var d = new ActionDescriptor();) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    d.putEnumerated(cTID("Usng"), cTID("FlCn"), sTID("contentAware"));) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    d.putUnitDouble(cTID("Opct"), cTID("#Prc"), 100);) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    d.putEnumerated(cTID("Md  "), cTID("BlnM"), cTID("Nrml"));) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    executeAction(cTID("Fl  "), d, DialogModes.NO);) Tj ET
+BT /F1 6.5 Tf 24 437 Td (}) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (function copyToLayer() { executeAction(cTID("CpTL"), undefined, DialogModes.NO); }) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (function pixelLayer(doc) {) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    var l = doc.activeLayer;) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    if (l.typename == "LayerSet") throw new Error("Sélectionne un calque image (pas un groupe).");) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    if (l.kind == LayerKind.TEXT) throw new Error("Sélectionne un calque image (pas un calque de texte).");) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (}) Tj ET
+BT /F1 6.5 Tf 24 372 Td () Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (//  CALQUE MAGIQUE : image plate -> calques éditables) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (function sampleAt(doc, x, y) {) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    var W = docW(doc), H = docH(doc);) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    var cx = Math.max(0, Math.min(W - 1, x)), cy = Math.max(0, Math.min(H - 1, y));) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    var s = doc.colorSamplers.add([cx, cy]);) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    var c = s.color.rgb;) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    var out = [Math.round(c.red), Math.round(c.green), Math.round(c.blue)];) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    try { s.remove(); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    return out;) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (function cdist(a, b) { return Math.abs(a[0] - b[0]) + Math.abs(a[1] - b[1]) + Math.abs(a[2] - b[2]); }) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td () Tj ET
+endstream
+endobj
+17 0 obj
+<< /Length 4574 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (// estime la couleur du fond (autour de la boite) et la couleur du texte (point le plus different du fond)) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (function sampleBox(doc, b) {) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    var pad = Math.max(3, Math.round(b.h * 0.12)), i, j;) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    var edge = [) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        [b.x - pad, b.y - pad], [b.x + b.w / 2, b.y - pad], [b.x + b.w + pad, b.y - pad],) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (        [b.x - pad, b.y + b.h + pad], [b.x + b.w / 2, b.y + b.h + pad], [b.x + b.w + pad, b.y + b.h + pad],) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        [b.x - pad, b.y + b.h / 2], [b.x + b.w + pad, b.y + b.h / 2]) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    ];) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    var sr = 0, sg = 0, sb = 0, c;) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    for (i = 0; i < edge.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        c = sampleAt(doc, edge[i][0], edge[i][1]);) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        sr += c[0]; sg += c[1]; sb += c[2];) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    var bg = [Math.round(sr / edge.length), Math.round(sg / edge.length), Math.round(sb / edge.length)];) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    var best = bg, bestD = -1, d;) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    for (i = 0; i < 6; i++) {) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        for (j = 0; j < 3; j++) {) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (            c = sampleAt(doc, b.x + b.w * (i + 0.5) / 6, b.y + b.h * (j + 0.5) / 3);) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (            d = cdist(c, bg);) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (            if (d > bestD) { bestD = d; best = c; }) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    if (bestD < 45) {) Tj ET
+BT /F1 6.5 Tf 24 567 Td (        var lum = (bg[0] * 299 + bg[1] * 587 + bg[2] * 114) / 1000;) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (        best = (lum > 128) ? [10, 10, 10] : [250, 250, 250];) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    return { fg: best, bg: bg };) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td () Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (// cree un calque de texte editable dont la largeur colle a la boite d'origine) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (function addTextFit(doc, txt, box, rgb, font) {) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    l.kind = LayerKind.TEXT;) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    l.name = "Texte : " + txt.substr(0, 24);) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    var t = l.textItem;) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    t.kind = TextType.POINTTEXT;) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    t.contents = txt;) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    if (font) { try { t.font = font; } catch (e1) {} }) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    t.justification = Justification.CENTER;) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    t.color = rgb2color(rgb);) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    var sz = Math.max(6, box.h * 0.9);) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    t.size = px(sz);) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    t.position = [px(box.x + box.w / 2), px(box.y + box.h * 0.8)];) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    var i, w, f;) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    for (i = 0; i < 2; i++) {) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (        w = layerW(l);) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (        if (w < 1) break;) Tj ET
+BT /F1 6.5 Tf 24 372 Td (        f = box.w / w;) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (        if (f > 0.98 && f < 1.02) break;) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (        f = Math.max(0.3, Math.min(4, f));) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (        sz = sz * f;) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (        t.size = px(sz);) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    var b = l.bounds;) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    l.translate(px(box.x + box.w / 2 - (u(b[0]) + u(b[2])) / 2), px(box.y + box.h / 2 - (u(b[1]) + u(b[3])) / 2));) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (}) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td () Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (// efface les boites de texte du calque (remplissage selon le contenu, sinon couleur unie)) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (function eraseBoxes(doc, layer, boxes) {) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    doc.activeLayer = layer;) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    var i, b, pad, pts;) Tj ET
+endstream
+endobj
+18 0 obj
+<< /Length 6180 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    for (i = 0; i < boxes.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (        b = boxes[i];) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (        pad = Math.max(STATE.mgPad, Math.round(b.h * 0.12));) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (        pts = rectPts(b.x - pad, b.y - pad, b.x + b.w + pad, b.y + b.h + pad);) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        doc.selection.select(pts, (i == 0) ? SelectionType.REPLACE : SelectionType.EXTEND, 0, false);) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 697 Td (        contentAwareFill();) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    } catch (e) {) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (        for (i = 0; i < boxes.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (            b = boxes[i];) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (            pad = Math.max(STATE.mgPad, Math.round(b.h * 0.12));) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (            doc.selection.select(rectPts(b.x - pad, b.y - pad, b.x + b.w + pad, b.y + b.h + pad));) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (            doc.selection.fill(rgb2color(b.bg));) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (}) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td () Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (// reconnaissance de texte Windows (hors ligne) via PowerShell) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (function psOcrScript(inP, outP, logP, lang) {) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    function q(s) { return String(s).replace(/'/g, "''"); }) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    var L = [];) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    L.push("$ErrorActionPreference = 'Stop'");) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    L.push("try {");) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    L.push("Add-Type -AssemblyName System.Runtime.WindowsRuntime");) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    L.push("$null = [Windows.Storage.StorageFile, Windows.Storage, ContentType = WindowsRuntime]");) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    L.push("$null = [Windows.Media.Ocr.OcrEngine, Windows.Foundation, ContentType = WindowsRuntime]");) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (    L.push("$null = [Windows.Graphics.Imaging.BitmapDecoder, Windows.Graphics, ContentType = WindowsRuntime]");) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (    L.push("$null = [Windows.Globalization.Language, Windows.Globalization, ContentType = WindowsRuntime]");) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (    L.push("$asTaskGeneric = ([System.WindowsRuntimeSystemExtensions].GetMethods() | Where-Object { $_.Name -eq 'AsTask' -and $_.GetParameters()) Tj ET
+BT /F1 6.5 Tf 24 502 Td (  .Count -eq 1 -and $_.GetParameters()[0].ParameterType.Name -eq 'IAsyncOperation`1' })[0]");) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    L.push("function Await($op, $type) { $t = $asTaskGeneric.MakeGenericMethod($type).Invoke($null, @($op)); $t.Wait(-1) | Out-Null; $t.Result }) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (  ");) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    L.push("$file = Await ([Windows.Storage.StorageFile]::GetFileFromPathAsync('" + q(inP) + "')) ([Windows.Storage.StorageFile])");) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    L.push("$stream = Await ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])");) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    L.push("$decoder = Await ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])");) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    L.push("$bmp = Await ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])");) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    L.push("$engine = $null");) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    if (lang) {) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        L.push("try { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('" + q(lang) + "')) }) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (   catch { }");) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    L.push("if (-not $engine) { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromUserProfileLanguages() }");) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    L.push("if (-not $engine) { $engine = [Windows.Media.Ocr.OcrEngine]::TryCreateFromLanguage([Windows.Globalization.Language]::new('en-US')) }) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (  ");) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    L.push("if (-not $engine) { throw 'Aucun moteur OCR Windows disponible (ajoute une langue dans Parametres > Heure et langue)' }");) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    L.push("$res = Await ($engine.RecognizeAsync($bmp)) ([Windows.Media.Ocr.OcrResult])");) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    L.push("$out = @()");) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    L.push("foreach ($line in $res.Lines) {");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    L.push("  $x1 = [double]::MaxValue; $y1 = [double]::MaxValue; $x2 = 0; $y2 = 0");) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    L.push("  foreach ($w in $line.Words) { $r = $w.BoundingRect; if ($r.X -lt $x1) { $x1 = $r.X }; if ($r.Y -lt $y1) { $y1 = $r.Y }; if (($r.X ) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (  + $r.Width) -gt $x2) { $x2 = $r.X + $r.Width }; if (($r.Y + $r.Height) -gt $y2) { $y2 = $r.Y + $r.Height } }");) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    L.push("  $out += ([string][int][math]::Round($x1) + [char]9 + [string][int][math]::Round($y1) + [char]9 + [string][int][math]::Round($x2 - ) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (  $x1) + [char]9 + [string][int][math]::Round($y2 - $y1) + [char]9 + $line.Text)");) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    L.push("}");) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    L.push("[System.IO.File]::WriteAllLines('" + q(outP) + "', [string[]]$out, (New-Object System.Text.UTF8Encoding($false)))");) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    L.push("} catch {");) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    L.push("  [System.IO.File]::WriteAllText('" + q(logP) + "', ($_ | Out-String))");) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    L.push("}");) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    return L.join("\r\n");) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (}) Tj ET
+endstream
+endobj
+19 0 obj
+<< /Length 5322 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td () Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (function runOCR(doc) {) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    var tmp = Folder.temp, scale = 1, W = docW(doc), H = docH(doc), i;) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    var png = new File(tmp + "/ae_ocr_in.png"), outF = new File(tmp + "/ae_ocr_out.txt");) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    var flag = new File(tmp + "/ae_ocr_done.flag"), logF = new File(tmp + "/ae_ocr_log.txt");) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    var ps = new File(tmp + "/ae_ocr.ps1"), bat = new File(tmp + "/ae_ocr.bat");) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    var old = [png, outF, flag, logF];) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    for (i = 0; i < old.length; i++) { try { if (old[i].exists) old[i].remove(); } catch (e0) {} }) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td () Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    // 1) export d'une copie aplatie du document) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    var dup = doc.duplicate();) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (        dup.flatten();) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (        if (W < 1400) { scale = 2; dup.resizeImage(px(W * 2), px(H * 2), dup.resolution, ResampleMethod.BICUBICSMOOTHER); }) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (        try { if (dup.mode != DocumentMode.RGB) dup.changeMode(ChangeMode.RGB); } catch (e1) {}) Tj ET
+BT /F1 6.5 Tf 24 632 Td (        try { dup.bitsPerChannel = BitsPerChannelType.EIGHT; } catch (e2) {}) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        dup.saveAs(png, new PNGSaveOptions(), true, Extension.LOWERCASE);) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    } finally {) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (        dup.close(SaveOptions.DONOTSAVECHANGES);) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (        app.activeDocument = doc;) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td () Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    // 2) script PowerShell + lanceur .bat) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    ps.encoding = "UTF-8"; ps.open("w"); ps.write(psOcrScript(png.fsName, outF.fsName, logF.fsName, trim(STATE.mgLang))); ps.close();) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    bat.encoding = "BINARY"; bat.open("w");) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    bat.write("@echo off\r\npowershell -NoProfile -ExecutionPolicy Bypass -File \"" + ps.fsName + "\"\r\necho done> \"" + flag.fsName + "\"\r\n") Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (  );) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    bat.close();) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (    if (!bat.execute()) throw new Error("Impossible de lancer PowerShell depuis Photoshop. Utilise le mode manuel.");) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td () Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (    // 3) attente du resultat (120 s max)) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    var t0 = new Date().getTime();) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    while (!flag.exists && (new Date().getTime() - t0) < 120000) { $.sleep(300); }) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    if (!flag.exists) throw new Error("Délai dépassé pour la reconnaissance de texte.");) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    $.sleep(200);) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td () Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    // 4) lecture) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    var txt = "";) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    if (outF.exists) { outF.encoding = "UTF-8"; outF.open("r"); txt = outF.read(); outF.close(); }) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    txt = String(txt).replace(/^\uFEFF/, "");) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    var items = [], lines = txt.split(/\r?\n/), p;) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    for (i = 0; i < lines.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (        if (trim(lines[i]) === "") continue;) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (        p = lines[i].split("\t");) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (        if (p.length < 5) continue;) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (        var it = { x: parseInt(p[0], 10) / scale, y: parseInt(p[1], 10) / scale, w: parseInt(p[2], 10) / scale, h: parseInt(p[3], 10) / scale, t) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (  xt: trim(p.slice(4).join(" ")) };) Tj ET
+BT /F1 6.5 Tf 24 372 Td (        if (isNaN(it.x) || isNaN(it.w) || it.w < 4 || it.h < 4 || it.txt === "") continue;) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (        items.push(it);) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    if (items.length == 0 && logF.exists) {) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (        logF.open("r"); var lg = logF.read(); logF.close();) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (        throw new Error("Reconnaissance de texte impossible : " + String(lg).replace(/\s+/g, " ").substr(0, 220));) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    items.sort(function (a, b) { return a.y - b.y; });) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    return items.slice(0, 60);) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (}) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td () Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (// cree les textes editables (+ efface l'ancien texte)) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (function convertBoxes(doc, src, items, autoMode) {) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    var W = docW(doc), H = docH(doc), base = baseOf(W, H), i, it, f;) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    try { if (src.kind == LayerKind.SMARTOBJECT) src.rasterize(RasterizeType.ENTIRELAYER); } catch (e0) {}) Tj ET
+endstream
+endobj
+20 0 obj
+<< /Length 4273 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    if (autoMode) {) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (        var bak = src.duplicate();) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (        bak.name = "Original (sauvegarde)";) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (        bak.visible = false;) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        try { if (src.isBackgroundLayer) src.isBackgroundLayer = false; } catch (e1) {}) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (        src.name = "Fond nettoyé";) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    if (STATE.mgErase) eraseBoxes(doc, src, items);) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    for (i = 0; i < items.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (        it = items[i];) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        f = (it.h >= base * 0.04) ? STATE.fontT : STATE.fontB;) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        addTextFit(doc, it.txt, it, it.fg, f);) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (}) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td () Tj ET
+BT /F1 6.5 Tf 24 632 Td (function extractSubject(doc, src, fillBehind) {) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    doc.activeLayer = src;) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    selectSubject();) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    if (!hasSelection(doc)) throw new Error("Aucun sujet détecté.");) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    copyToLayer();) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    var sub = doc.activeLayer;) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    sub.name = "Sujet détouré";) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    if (fillBehind) {) Tj ET
+BT /F1 6.5 Tf 24 567 Td (        doc.activeLayer = src;) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (        try { doc.selection.expand(6); contentAwareFill(); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    return sub;) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (}) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td () Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (ACTIONS.magic = function () {) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    var src = pixelLayer(doc);) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    var items = runOCR(doc);) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    if (items.length == 0) throw new Error("Aucun texte détecté. Essaie le mode manuel (sélection + texte).");) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    var i, c;) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    for (i = 0; i < items.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (        c = sampleBox(doc, items[i]);) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (        items[i].fg = c.fg;) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        items[i].bg = c.bg;) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    var subjectNote = "";) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    $.global.AE_JOB = function () {) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (        convertBoxes(doc, src, items, true);) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (        if (STATE.mgSubject) {) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (            try { extractSubject(doc, src, STATE.mgFill); }) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (            catch (e) { subjectNote = " (sujet non détouré : " + e.message + ")"; }) Tj ET
+BT /F1 6.5 Tf 24 372 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    doc.suspendHistory("Calque magique", "AE_JOB()");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    STATE.status = "OK : " + items.length + " texte(s) converti(s) en calques éditables" + subjectNote + ".";) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (};) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td () Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (ACTIONS.mgtext = function () {) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    needSel(doc);) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    var txt = trim(STATE.mgTxt);) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    if (txt === "") throw new Error("Tape d'abord le texte à créer dans le champ « Texte ».");) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    var src = pixelLayer(doc);) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    var b = selBox(doc);) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    var c = sampleBox(doc, b);) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    b.fg = c.fg; b.bg = c.bg; b.txt = txt;) Tj ET
+endstream
+endobj
+21 0 obj
+<< /Length 4753 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    $.global.AE_JOB = function () { convertBoxes(doc, src, [b], false); };) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    doc.suspendHistory("Sélection vers texte", "AE_JOB()");) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    STATE.status = "OK : sélection convertie en texte éditable.";) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (};) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td () Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (ACTIONS.mgisolate = function () {) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    needSel(doc);) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    var src = pixelLayer(doc);) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    $.global.AE_JOB = function () {) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        copyToLayer();) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        doc.activeLayer.name = "Élément isolé";) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (        if (STATE.mgFill) {) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (            doc.activeLayer = src;) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (            try { doc.selection.expand(4); contentAwareFill(); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 632 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    doc.suspendHistory("Isoler la sélection", "AE_JOB()");) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    STATE.status = "OK : sélection isolée sur son propre calque.";) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (};) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td () Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (ACTIONS.mgsubject = function () {) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    var src = pixelLayer(doc);) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    $.global.AE_JOB = function () { extractSubject(doc, src, STATE.mgFill); };) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    doc.suspendHistory("Détourer le sujet", "AE_JOB()");) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    STATE.status = "OK : sujet détouré sur son propre calque.";) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (};) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td () Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 502 Td (//  RETOUCHE (inspirée de Retouch Pro Studio)) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (var SKIN_LV = [["BEAUTÉ X", 3, 42], ["BEAUTÉ XL", 5, 34], ["BEAUTÉ XXL", 8, 26], ["BEAUTÉ XXXL", 11, 18]];) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (var CGUIDES = [["Rose doux", "E8A0A0"], ["Rose profond", "C96B75"], ["Rouge soirée", "B94E61"], ["Ambre chaud", "F2C078"],) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    ["Orange pub", "D98A36"], ["Or", "E3B15B"], ["Jaune solaire", "D8C64B"], ["Bleu froid", "5B8BD9"],) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    ["Cyan frais", "4BC4D8"], ["Vert nature", "6BC47A"], ["Violet club", "8A5BD9"], ["Sépia vintage", "B58A5A"]];) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td () Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (function rpDup(doc, name) {) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    var b = pixelLayer(doc);) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    var l = b.duplicate();) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    l.name = "Retouche - " + name;) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    doc.activeLayer = l;) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    return l;) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (}) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (// si une selection existe : elle devient un masque (bord adouci) du calque) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (function maskIfSelection(doc, layer, feather) {) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    if (!hasSelection(doc)) return false;) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    if (feather > 0) { try { doc.selection.feather(feather); } catch (e) {} }) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    doc.activeLayer = layer;) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    layerMask(true);) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    return true;) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (}) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (function rtK(doc) { return baseOf(docW(doc), docH(doc)) / 1080; }) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (function rtDone(doc, msg) { try { doc.selection.deselect(); } catch (e) {} STATE.status = "OK : " + msg; }) Tj ET
+BT /F1 6.5 Tf 24 307 Td () Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (ACTIONS.rtcut = function () {) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    withDoc("Détourer le sujet (masque)", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (        var l = rpDup(doc, "Sujet détouré (masque)");) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        selectSubject();) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        if (!hasSelection(doc)) throw new Error("Aucun sujet détecté.");) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (        doc.activeLayer = l;) Tj ET
+endstream
+endobj
+22 0 obj
+<< /Length 4494 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (        layerMask(true);) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (        doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    STATE.status = "OK : sujet détouré avec masque éditable.";) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (};) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td () Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (ACTIONS.rtblur = function () {) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    withDoc("Flou d'arrière-plan", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (        var base = pixelLayer(doc);) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (        var b = base.duplicate();) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        b.name = "Retouche - Fond flou";) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        doc.activeLayer = b;) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (        b.applyGaussianBlur(Math.max(1, STATE.rtBlur * rtK(doc)));) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (        doc.activeLayer = base;) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (        selectSubject();) Tj ET
+BT /F1 6.5 Tf 24 632 Td (        if (!hasSelection(doc)) throw new Error("Aucun sujet détecté : flou annulé.");) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        doc.activeLayer = b;) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (        layerMask(false);) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (        doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (        doc.activeLayer = base;) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    STATE.status = "OK : fond flouté (sujet net).";) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (};) Tj ET
+BT /F1 6.5 Tf 24 567 Td () Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (ACTIONS.rtskin = function () {) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    var lv = SKIN_LV[STATE.rtSkin] || SKIN_LV[1];) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    withDoc(lv[0], function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (        var base = pixelLayer(doc), r = Math.max(1, lv[1] * rtK(doc));) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (        var low = base.duplicate();) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (        low.name = "Basses fréquences";) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        doc.activeLayer = low;) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        low.applyGaussianBlur(r);) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        doc.activeLayer = base;) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (        var high = base.duplicate();) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (        high.name = "Hautes fréquences";) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (        high.move(low, ElementPlacement.PLACEBEFORE);) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (        doc.activeLayer = high;) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (        high.applyHighPass(r);) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (        high.blendMode = BlendMode.LINEARLIGHT;) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        high.opacity = lv[2];) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        var g = doc.layerSets.add();) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (        g.name = "Peau - " + lv[0];) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (        low.move(g, ElementPlacement.INSIDE);) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (        high.move(g, ElementPlacement.INSIDE);) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (        doc.activeLayer = g;) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (        if (hasSelection(doc)) { try { doc.selection.feather(Math.max(2, 10 * rtK(doc))); } catch (e) {} layerMask(true); }) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (        try { doc.selection.deselect(); } catch (e2) {}) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    STATE.status = "OK : " + lv[0] + " appliqué (séparation de fréquences simplifiée).";) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (};) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td () Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (function defLight(key, blend, label) {) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    ACTIONS[key] = function () {) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (        withDoc(label, function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (            var l = rpDup(doc, label);) Tj ET
+BT /F1 6.5 Tf 24 307 Td (            l.blendMode = blend;) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (            l.opacity = Math.min(100, STATE.rtLight * 12);) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (            maskIfSelection(doc, l, 25 * rtK(doc));) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (            try { doc.selection.deselect(); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        });) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        STATE.status = "OK : " + label + " appliqué (niveau " + STATE.rtLight + ").";) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    };) Tj ET
+endstream
+endobj
+23 0 obj
+<< /Length 4299 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (}) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (defLight("rtlighter", BlendMode.SCREEN, "Éclaircir");) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (defLight("rtdarker", BlendMode.MULTIPLY, "Assombrir");) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td () Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (ACTIONS.rtdb = function () {) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    withDoc("Dodge & Burn", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 697 Td (        l.name = "Retouche - Dodge & Burn (gris 50%)";) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (        doc.selection.selectAll();) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (        doc.selection.fill(rgb2color([128, 128, 128]));) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        l.blendMode = BlendMode.SOFTLIGHT;) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    STATE.status = "OK : calque Dodge & Burn créé. Peins en blanc (éclaircir) ou noir (assombrir), pinceau doux 5 à 10 %.";) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (};) Tj ET
+BT /F1 6.5 Tf 24 632 Td () Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (ACTIONS.rtsharp = function () {) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    withDoc("Netteté pro", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (        var l = rpDup(doc, "Netteté pro");) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (        l.applyUnSharpMask(110, 1.2 * Math.max(1, rtK(doc)), 2);) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (        l.opacity = 75;) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (        maskIfSelection(doc, l, 4);) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (        try { doc.selection.deselect(); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    STATE.status = "OK : netteté appliquée.";) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (};) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td () Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (ACTIONS.rtcolor = function () {) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (    var g = CGUIDES[STATE.rtCol] || CGUIDES[0];) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (    withDoc("Color guide " + g[0], function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        l.name = "Color guide - " + g[0];) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        doc.selection.selectAll();) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (        doc.selection.fill(rgb2color(hex2rgb(g[1])));) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (        doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (        l.blendMode = BlendMode.COLOR;) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (        l.opacity = STATE.rtColOpa;) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    STATE.status = "OK : color guide « " + g[0] + " » ajouté (" + STATE.rtColOpa + " %).";) Tj ET
+BT /F1 6.5 Tf 24 437 Td (};) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td () Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (ACTIONS.rteyes = function () {) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    withDoc("Améliorer les yeux", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (        needSel(doc);) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (        var l = rpDup(doc, "Yeux");) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (        l.applyUnSharpMask(120, 1.0, 2);) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (        l.blendMode = BlendMode.SCREEN;) Tj ET
+BT /F1 6.5 Tf 24 372 Td (        l.opacity = 22;) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (        maskIfSelection(doc, l, 2);) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (        rtDone(doc, "");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    STATE.status = "OK : yeux améliorés (éclaircis + plus nets).";) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (};) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td () Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (ACTIONS.rtteeth = function () {) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    withDoc("Blanchir les dents", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (        needSel(doc);) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (        var l = rpDup(doc, "Dents - éclaircir");) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (        l.blendMode = BlendMode.SCREEN;) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        l.opacity = 18;) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        maskIfSelection(doc, l, 2);) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (        var n = doc.artLayers.add();) Tj ET
+endstream
+endobj
+24 0 obj
+<< /Length 4153 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (        n.name = "Retouche - Dents - neutraliser le jaune";) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (        doc.selection.fill(rgb2color([255, 255, 255]));) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (        n.blendMode = BlendMode.COLOR;) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (        n.opacity = 45;) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        rtDone(doc, "");) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    STATE.status = "OK : dents blanchies (jaune neutralisé + éclairci).";) Tj ET
+BT /F1 6.5 Tf 24 697 Td (};) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td () Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (ACTIONS.rtbrows = function () {) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    withDoc("Foncer les sourcils", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        needSel(doc);) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (        var l = rpDup(doc, "Sourcils");) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (        l.blendMode = BlendMode.MULTIPLY;) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (        l.opacity = 28;) Tj ET
+BT /F1 6.5 Tf 24 632 Td (        maskIfSelection(doc, l, 3);) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        rtDone(doc, "");) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    STATE.status = "OK : sourcils renforcés.";) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (};) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td () Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (function defDetail(key, label, radius) {) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    ACTIONS[key] = function () {) Tj ET
+BT /F1 6.5 Tf 24 567 Td (        withDoc("Détails " + label, function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (            needSel(doc);) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (            var l = rpDup(doc, "Détails " + label);) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (            l.applyHighPass(radius * Math.max(1, rtK(doc)));) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (            l.blendMode = BlendMode.OVERLAY;) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (            l.opacity = 60;) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (            maskIfSelection(doc, l, 3);) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (            rtDone(doc, "");) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        });) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        STATE.status = "OK : détails " + label + " renforcés.";) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (defDetail("rthair", "cheveux", 3);) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (defDetail("rtcloth", "vêtements", 2);) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td () Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (ACTIONS.rtmakeup = function () {) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    withDoc("Maquillage", function (doc) {) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        needSel(doc);) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (        try { doc.selection.feather(Math.max(2, 6 * rtK(doc))); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (        var l = doc.artLayers.add();) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (        l.name = "Retouche - Make-up";) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (        doc.selection.fill(rgb2color(palRGB(STATE.rtMkCol)));) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (        l.blendMode = BlendMode.COLOR;) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (        l.opacity = STATE.rtMkOpa;) Tj ET
+BT /F1 6.5 Tf 24 372 Td (        rtDone(doc, "");) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    });) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    STATE.status = "OK : maquillage appliqué sur la sélection.";) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (};) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td () Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (ACTIONS.rtdup = function () {) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    withDoc("Copie de sécurité", function (doc) { rpDup(doc, "Copie de sécurité"); });) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    STATE.status = "OK : calque dupliqué.";) Tj ET
+BT /F1 6.5 Tf 24 307 Td (};) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (ACTIONS.rtdesel = function () {) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    var doc = needDoc();) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    doc.selection.deselect();) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    STATE.status = "OK : sélection retirée.";) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (};) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td () Tj ET
+endstream
+endobj
+25 0 obj
+<< /Length 4875 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td () Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (function runAction(a) {) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    var oldR = app.preferences.rulerUnits, oldT = app.preferences.typeUnits;) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    app.preferences.rulerUnits = Units.PIXELS;) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    app.preferences.typeUnits = TypeUnits.PIXELS;) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    try {) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        ACTIONS[a.id](a);) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    } catch (e) {) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (        STATE.status = "Erreur : " + e.message + (e.line ? " (ligne " + e.line + ")" : "");) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    } finally {) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        app.preferences.rulerUnits = oldR;) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        app.preferences.typeUnits = oldT;) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (}) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td () Tj ET
+BT /F1 6.5 Tf 24 632 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (//  INTERFACE (ScriptUI) : palette flottante persistante) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (function setBG(c, col) { try { c.graphics.backgroundColor = c.graphics.newBrush(c.graphics.BrushType.SOLID_COLOR, col); } catch (e) {} }) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (function setFG(c, col) { try { c.graphics.foregroundColor = c.graphics.newPen(c.graphics.PenType.SOLID_COLOR, col, 1); } catch (e) {} }) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (function setFont(c, bold, size) {) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    try { c.graphics.font = ScriptUI.newFont("Segoe UI", bold ? ScriptUI.FontStyle.BOLD : ScriptUI.FontStyle.REGULAR, size); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (}) Tj ET
+BT /F1 6.5 Tf 24 567 Td () Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (function styleBtn(b, kind) {) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    if (!CUSTOM_DRAW) return;) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    b.onDraw = function () {) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (        try {) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (            var g = this.graphics, w = this.size.width, h = this.size.height;) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (            var active = (kind == "tab" && STATE.tab == this.idx);) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (            var bg = (kind == "primary") ? C_ACC_DK : ((kind == "tab") ? (active ? C_ACC : C_TABOFF) : C_BTN);) Tj ET
+BT /F1 6.5 Tf 24 502 Td (            var fg = (kind == "tab" && active) ? [0.02, 0.08, 0.04, 1] : C_TXT;) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (            g.newPath(); g.rectPath(0, 0, w, h); g.fillPath(g.newBrush(g.BrushType.SOLID_COLOR, bg));) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (            if (kind != "tab") {) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (                g.newPath(); g.rectPath(0, 0, w, h);) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (                g.strokePath(g.newPen(g.PenType.SOLID_COLOR, (kind == "primary") ? C_ACC : C_DIM, 1));) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (            }) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (            var f = ScriptUI.newFont("Segoe UI", ScriptUI.FontStyle.BOLD, 11);) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (            var m = g.measureString(this.text, f);) Tj ET
+BT /F1 6.5 Tf 24 437 Td (            g.drawString(this.text, g.newPen(g.PenType.SOLID_COLOR, fg, 1), Math.max(2, (w - m.width) / 2), Math.max(1, (h - m.height) / 2), f);) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (}) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td () Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (function showTab(i) {) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    var k;) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    STATE.tab = i;) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    for (k = 0; k < pages.length; k++) pages[k].visible = (k == i);) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    for (k = 0; k < tabBtns.length; k++) {) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (        try { tabBtns[k].notify("onDraw"); } catch (e1) {}) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (        try { tabBtns[k].hide(); tabBtns[k].show(); } catch (e2) {}) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (}) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td () Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (// interface -> STATE) Tj ET
+BT /F1 6.5 Tf 24 307 Td (function readState() {) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    var k, o;) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    for (k in CTRL) {) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (        o = CTRL[k];) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        try {) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (            if (o.t == "edit") STATE[k] = o.c.text;) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (            else if (o.t == "dd") { if (o.c.selection) STATE[k] = o.c.selection.index; }) Tj ET
+endstream
+endobj
+26 0 obj
+<< /Length 4683 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (            else if (o.t == "font") { if (o.c.selection) STATE[k] = o.c.selection.ps; }) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (            else if (o.t == "slider") STATE[k] = Math.round(o.c.value);) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (            else if (o.t == "check") STATE[k] = !!o.c.value;) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (            else if (o.t == "list") STATE[k] = o.c.selection ? o.c.selection.index : -1;) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (}) Tj ET
+BT /F1 6.5 Tf 24 697 Td () Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (// STATE -> interface (apres favoris, choix de police, reinitialisation...)) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (function syncUI() {) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    var k, o, i, found, it;) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    for (k in CTRL) {) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (        o = CTRL[k];) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (        try {) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (            if (o.t == "edit") o.c.text = String(STATE[k]);) Tj ET
+BT /F1 6.5 Tf 24 632 Td (            else if (o.t == "dd") o.c.selection = Math.max(0, Math.min(o.c.items.length - 1, STATE[k]));) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (            else if (o.t == "font") {) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (                found = -1;) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (                for (i = 0; i < o.c.items.length; i++) { if (o.c.items[i].ps == STATE[k]) found = i; }) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (                if (found < 0) {) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (                    it = o.c.add("item", FONTMAP[STATE[k]] || STATE[k]);) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (                    it.ps = STATE[k];) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (                    found = o.c.items.length - 1;) Tj ET
+BT /F1 6.5 Tf 24 567 Td (                }) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (                o.c.selection = found;) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (            }) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (            else if (o.t == "slider") { o.c.value = STATE[k]; if (o.lab) o.lab.text = String(Math.round(STATE[k])); }) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (            else if (o.t == "check") o.c.value = !!STATE[k];) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (            else if (o.t == "list") {) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (                o.c.removeAll();) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (                for (i = 0; i < STATE.favs.length; i++) o.c.add("item", STATE.favs[i].n);) Tj ET
+BT /F1 6.5 Tf 24 502 Td (                if (STATE.favSel >= 0 && STATE.favSel < STATE.favs.length) o.c.selection = STATE.favSel;) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (            }) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (        } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td () Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (function fire(id) {) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    readState();) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    STATE.status = "Traitement en cours...";) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    try { statusCtl.text = STATE.status; win.update(); } catch (e0) {}) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    runAction({ id: id });) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    syncUI();) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    try { statusCtl.text = STATE.status; } catch (e1) {}) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    saveCfg();) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (}) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td () Tj ET
+BT /F1 6.5 Tf 24 372 Td (function buildUI() {) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    CTRL = {}; pages = []; tabBtns = [];) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    win = new Window("palette", "Affiche Express  v" + VERSION, undefined, { resizeable: false });) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    win.orientation = "column"; win.alignChildren = "fill"; win.spacing = 6; win.margins = 12;) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    setBG(win, C_BG);) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td () Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    // ---- helpers de construction ----) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    function row(parent) {) Tj ET
+BT /F1 6.5 Tf 24 307 Td (        var g = parent.add("group");) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (        g.orientation = "row"; g.alignChildren = ["left", "center"]; g.spacing = 6;) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (        return g;) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    function lab(parent, text, w) {) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        var s = parent.add("statictext", undefined, text);) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (        if (w) s.preferredSize.width = w;) Tj ET
+endstream
+endobj
+27 0 obj
+<< /Length 4706 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (        setFG(s, C_TXT);) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (        return s;) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    function note(parent, text) {) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (        var s = parent.add("statictext", undefined, text);) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (        setFG(s, C_DIM);) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        try { s.graphics.font = ScriptUI.newFont("Segoe UI", ScriptUI.FontStyle.REGULAR, 9); } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 697 Td (        return s;) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    function heading(parent, text) {) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (        var s = parent.add("statictext", undefined, text.toUpperCase());) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (        setFont(s, true, 10); setFG(s, C_ACC);) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (        return s;) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    function edit(parent, key, w) {) Tj ET
+BT /F1 6.5 Tf 24 632 Td (        var e = parent.add("edittext", undefined, String(STATE[key]));) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        e.preferredSize.width = w;) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (        CTRL[key] = { t: "edit", c: e };) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (        return e;) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    function dropIdx(parent, key, labels, w) {) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (        var d = parent.add("dropdownlist", undefined, []), i;) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (        for (i = 0; i < labels.length; i++) d.add("item", labels[i]);) Tj ET
+BT /F1 6.5 Tf 24 567 Td (        d.selection = Math.max(0, Math.min(labels.length - 1, STATE[key]));) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (        d.preferredSize.width = w;) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (        CTRL[key] = { t: "dd", c: d };) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (        return d;) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (    function palLabels() { var a = [], i; for (i = 0; i < PALETTE.length; i++) a.push(PALETTE[i][0]); return a; }) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (    function dropFont(parent, key, w) {) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        var d = parent.add("dropdownlist", undefined, []), list = fontList(), i, sel = -1, it;) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        for (i = 0; i < list.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (            it = d.add("item", list[i].l);) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (            it.ps = list[i].p;) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (            if (list[i].p == STATE[key]) sel = i;) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (        }) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (        if (sel < 0) { it = d.add("item", FONTMAP[STATE[key]] || STATE[key]); it.ps = STATE[key]; sel = d.items.length - 1; }) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (        d.selection = sel;) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (        d.preferredSize.width = w;) Tj ET
+BT /F1 6.5 Tf 24 437 Td (        CTRL[key] = { t: "font", c: d };) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (        return d;) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    function slider(parent, key, min, max, w) {) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (        var s = parent.add("slider", undefined, STATE[key], min, max);) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (        s.preferredSize.width = w;) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (        var v = lab(parent, String(Math.round(STATE[key])), 30);) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (        s.onChanging = function () { v.text = String(Math.round(this.value)); };) Tj ET
+BT /F1 6.5 Tf 24 372 Td (        CTRL[key] = { t: "slider", c: s, lab: v };) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (        return s;) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    function check(parent, key, text) {) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (        var c = parent.add("checkbox", undefined, "");) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (        c.value = !!STATE[key];) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (        lab(parent, text);) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (        CTRL[key] = { t: "check", c: c };) Tj ET
+BT /F1 6.5 Tf 24 307 Td (        return c;) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    function btn(parent, text, w, id, kind) {) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (        var b = parent.add("button", undefined, text);) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (        b.preferredSize = [w, 26];) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (        styleBtn(b, kind || "sec");) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (        b.onClick = function () { fire(id); };) Tj ET
+endstream
+endobj
+28 0 obj
+<< /Length 5638 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (        return b;) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td () Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    // ---- en-tete ----) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    var head = row(win);) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    var t1 = head.add("statictext", undefined, "AFFICHE"); setFont(t1, true, 20); setFG(t1, C_TXT); t1.preferredSize.width = 100;) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    var t2 = head.add("statictext", undefined, "EXPRESS"); setFont(t2, true, 20); setFG(t2, C_ACC); t2.preferredSize.width = 110;) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    var t3 = head.add("statictext", undefined, "palette persistante • sans IA"); setFG(t3, C_DIM);) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td () Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    // ---- onglets (2 rangees de 4) ----) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    var names = ["Affiche", "Formes", "Effets", "Fond", "Magique", "Retouche", "Export", "Réglages"], i, r;) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    var bar = win.add("group");) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (    bar.orientation = "column"; bar.spacing = 3; bar.alignChildren = ["fill", "fill"];) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    var barRows = [bar.add("group"), bar.add("group")];) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    for (i = 0; i < 2; i++) { barRows[i].orientation = "row"; barRows[i].spacing = 3; barRows[i].alignChildren = ["fill", "fill"]; }) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    for (i = 0; i < names.length; i++) {) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (        (function (idx) {) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (            var b = barRows[idx < 4 ? 0 : 1].add("button", undefined, names[idx]);) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (            b.preferredSize = [112, 26];) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (            b.idx = idx;) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (            styleBtn(b, "tab");) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (            b.onClick = function () { showTab(idx); };) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (            tabBtns.push(b);) Tj ET
+BT /F1 6.5 Tf 24 567 Td (        })(i);) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td () Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    var stack = win.add("group");) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    stack.orientation = "stack"; stack.alignChildren = ["fill", "top"];) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (    for (i = 0; i < 8; i++) {) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (        var pg = stack.add("group");) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (        pg.orientation = "column"; pg.alignChildren = "fill"; pg.spacing = 5; pg.margins = [4, 6, 4, 4];) Tj ET
+BT /F1 6.5 Tf 24 502 Td (        pg.visible = (i == STATE.tab);) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (        pages.push(pg);) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    }) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td () Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    // ======== PAGE 0 : AFFICHE ========) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    var p0 = pages[0];) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    heading(p0, "Contenu de l'affiche   ( | = saut de ligne )");) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    r = row(p0); lab(r, "Titre", 80); edit(r, "txtTitle", 360);) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    r = row(p0); lab(r, "Sous-titre", 80); edit(r, "txtSub", 360);) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    r = row(p0); lab(r, "Date", 80); edit(r, "txtDate", 360);) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    r = row(p0); lab(r, "Lieu", 80); edit(r, "txtLieu", 360);) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    r = row(p0); lab(r, "Bas de page", 80); edit(r, "txtFoot", 360);) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    r = row(p0); lab(r, "Texte libre", 80); edit(r, "txtFree", 360);) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    heading(p0, "Style des textes");) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    r = row(p0); lab(r, "Police titre", 80); dropFont(r, "fontT", 270); btn(r, "...", 40, "pickfontT");) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    r = row(p0); lab(r, "Police texte", 80); dropFont(r, "fontB", 270); btn(r, "...", 40, "pickfontB");) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    r = row(p0); lab(r, "Couleur titre", 80); dropIdx(r, "colT", palLabels(), 130); lab(r, "Couleur texte", 78); dropIdx(r, "colX", palLabels(),) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (   130);) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    r = row(p0); check(r, "caps", "Titre en MAJUSCULES");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    heading(p0, "Affiche complète en 1 clic");) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    var kn = [], k; for (k = 0; k < KITS.length; k++) kn.push(KITS[k].n);) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    var sn = [], s; for (s = 0; s < SIZES.length; s++) sn.push(SIZES[s][0]);) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    r = row(p0); lab(r, "Kit", 80); dropIdx(r, "kit", kn, 130); lab(r, "Format", 78); dropIdx(r, "size", sn, 200);) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    r = row(p0); lab(r, "L x H perso", 80); edit(r, "cw", 60); lab(r, "x", 10); edit(r, "ch", 60);) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    r = row(p0); btn(r, "AFFICHE COMPLÈTE", 230, "poster", "primary"); btn(r, "Nouveau document vide", 200, "newdoc");) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    heading(p0, "Ajouter un texte au document ouvert");) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    r = row(p0); btn(r, "Titre", 88, "title"); btn(r, "Sous-titre", 88, "sub"); btn(r, "Date", 88, "date"); btn(r, "Lieu", 88, "lieu"); btn(r, ") Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (  Bas de page", 88, "foot");) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    r = row(p0); btn(r, "Texte libre", 140, "free"); btn(r, "Texte 3D", 140, "free3d");) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td () Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    // ======== PAGE 1 : FORMES ========) Tj ET
+endstream
+endobj
+29 0 obj
+<< /Length 6705 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    var p1 = pages[1];) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    heading(p1, "Bandeau");) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    r = row(p1); lab(r, "Texte", 90); edit(r, "bnrTxt", 230); dropIdx(r, "bnrPos", BNR_POS, 130);) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    r = row(p1); lab(r, "Couleur", 90); dropIdx(r, "bnrCol", palLabels(), 110); lab(r, "Texte", 40); dropIdx(r, "bnrTxtCol", palLabels(), 110); ) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (  btn(r, "Ajouter", 80, "banner", "primary");) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    heading(p1, "Sticker / badge");) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    r = row(p1); lab(r, "Forme", 90); dropIdx(r, "stkShape", SHAPES, 110); lab(r, "Place", 40); dropIdx(r, "stkPos", STK_POS, 130);) Tj ET
+BT /F1 6.5 Tf 24 697 Td (    r = row(p1); lab(r, "Texte", 90); edit(r, "stkTxt", 200);) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    r = row(p1); lab(r, "Couleur", 90); dropIdx(r, "stkCol", palLabels(), 110); lab(r, "Texte", 40); dropIdx(r, "stkTxtCol", palLabels(), 110); ) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (  btn(r, "Ajouter", 80, "sticker", "primary");) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    heading(p1, "Cadre");) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    r = row(p1); lab(r, "Couleur", 90); dropIdx(r, "frmCol", palLabels(), 110); lab(r, "Épaisseur", 60); slider(r, "frmW", 1, 30, 90); btn(r, "A) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (  jouter", 80, "frame", "primary");) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    heading(p1, "Image dans une forme");) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    r = row(p1); lab(r, "Forme", 90); dropIdx(r, "imgShape", SHAPES, 110); lab(r, "Taille %", 60); slider(r, "imgSize", 20, 100, 90);) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    r = row(p1); btn(r, "Choisir une image + insérer", 220, "imgshape", "primary"); btn(r, "Importer une image", 180, "importimg");) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td () Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    // ======== PAGE 2 : EFFETS ========) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    var p2 = pages[2];) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (    heading(p2, "Effets sur le calque actif");) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    r = row(p2); lab(r, "Couleur", 90); dropIdx(r, "fxCol", palLabels(), 150);) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (    r = row(p2); lab(r, "Taille", 90); slider(r, "fxSize", 1, 120, 250);) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    r = row(p2); lab(r, "Distance", 90); slider(r, "fxDist", 0, 80, 250);) Tj ET
+BT /F1 6.5 Tf 24 567 Td (    r = row(p2); lab(r, "Opacité %", 90); slider(r, "fxOpa", 10, 100, 250);) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    r = row(p2); check(r, "fxSh", "Ombre"); check(r, "fxGl", "Lueur"); check(r, "fxSt", "Contour");) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    r = row(p2); btn(r, "Appliquer les effets", 160, "fxapply", "primary"); btn(r, "Néon", 100, "fxneon"); btn(r, "Retirer", 100, "fxclear");) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    heading(p2, "Texte 3D (calque texte actif)");) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    r = row(p2); lab(r, "Profondeur", 90); slider(r, "fxDepth", 2, 60, 250);) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (    r = row(p2); lab(r, "Direction", 90); dropIdx(r, "fxAngle", ANGLES, 130); btn(r, "Extruder", 120, "fx3d", "primary");) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (    heading(p2, "Ambiances (nouveaux calques)");) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (    r = row(p2); lab(r, "Orbe : place", 90); dropIdx(r, "orbPos", ORB_POS, 130); lab(r, "Taille", 40); slider(r, "orbSize", 10, 100, 110);) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    r = row(p2); btn(r, "Orbe lumineux", 140, "orb"); btn(r, "Vignette", 100, "vignette"); btn(r, "Bokeh", 100, "bokeh");) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td () Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    // ======== PAGE 3 : FOND ========) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    var p3 = pages[3];) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    heading(p3, "Fond de l'affiche");) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    r = row(p3); lab(r, "Type", 90); dropIdx(r, "bgType", BG_TYPES, 260);) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    r = row(p3); lab(r, "Couleur A", 90); dropIdx(r, "bgA", palLabels(), 150);) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (    r = row(p3); lab(r, "Couleur B", 90); dropIdx(r, "bgB", palLabels(), 150);) Tj ET
+BT /F1 6.5 Tf 24 437 Td (    r = row(p3); btn(r, "Appliquer le fond", 200, "bg", "primary");) Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    heading(p3, "Rayons (sunburst, couleur A)");) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    r = row(p3); lab(r, "Nombre", 90); slider(r, "rayN", 6, 48, 250);) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    r = row(p3); btn(r, "Ajouter des rayons", 200, "rays");) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    note(p3, "Le fond se place sous tous les calques. Dégradés générés par code, sans IA.");) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td () Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    // ======== PAGE 4 : MAGIQUE ========) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    var p4 = pages[4];) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    heading(p4, "Calque magique : rendre une affiche image éditable");) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    note(p4, "Ouvre l'affiche (JPG/PNG), sélectionne son calque image, puis lance l'analyse.");) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    r = row(p4); check(r, "mgErase", "Effacer le texte d'origine"); check(r, "mgSubject", "Détourer le sujet");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    r = row(p4); check(r, "mgFill", "Combler le trou derrière le sujet / l'élément isolé");) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    r = row(p4); lab(r, "Marge d'effacement", 110); slider(r, "mgPad", 0, 40, 200);) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    r = row(p4); lab(r, "Langue OCR", 110); edit(r, "mgLang", 90); lab(r, "(vide = auto ; ex. fr-FR, en-US)");) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    r = row(p4); btn(r, "ANALYSER L'AFFICHE (OCR)", 280, "magic", "primary");) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    note(p4, "Texte reconnu par le moteur Windows (hors ligne), en calques de texte éditables.");) Tj ET
+BT /F1 6.5 Tf 24 307 Td (    heading(p4, "Mode manuel (tu sélectionnes, le script fait le reste)");) Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    r = row(p4); lab(r, "Texte", 50); edit(r, "mgTxt", 370);) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    r = row(p4); btn(r, "Sélection → texte éditable", 200, "mgtext", "primary"); btn(r, "Détourer le sujet", 170, "mgsubject");) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    r = row(p4); btn(r, "Isoler la sélection en calque", 240, "mgisolate");) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    note(p4, "Marquee/lasso autour d'un texte : tape-le ci-dessus. Une sélection quelconque peut aussi être isolée.");) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    note(p4, "Les polices utilisées sont celles de l'onglet Affiche (titre pour les gros textes).");) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td () Tj ET
+endstream
+endobj
+30 0 obj
+<< /Length 6033 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    // ======== PAGE 5 : RETOUCHE ========) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    var p5 = pages[5];) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    heading(p5, "Détourage et fond");) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td (    r = row(p5); btn(r, "Détourer le sujet (masque)", 190, "rtcut", "primary"); btn(r, "Flou d'arrière-plan", 150, "rtblur");) Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    r = row(p5); lab(r, "Force du flou", 90); slider(r, "rtBlur", 4, 60, 250);) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (    heading(p5, "Beauté (peau)");) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (    r = row(p5); lab(r, "Niveau", 90); dropIdx(r, "rtSkin", ["BEAUTÉ X (léger)", "BEAUTÉ XL", "BEAUTÉ XXL", "BEAUTÉ XXXL (max)"], 150); btn(r, ") Tj ET
+BT /F1 6.5 Tf 24 697 Td (  Lisser la peau", 130, "rtskin", "primary");) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (    note(p5, "Séparation de fréquences. Avec une sélection active, l'effet ne touche que la zone.");) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    heading(p5, "Lumière");) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    r = row(p5); lab(r, "Niveau", 90); slider(r, "rtLight", 1, 5, 250);) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (    r = row(p5); btn(r, "Éclaircir", 100, "rtlighter"); btn(r, "Assombrir", 100, "rtdarker"); btn(r, "Dodge & Burn", 110, "rtdb"); btn(r, "Nette) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td (  té pro", 100, "rtsharp");) Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (    heading(p5, "Color guides");) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (    var cgn = [], c; for (c = 0; c < CGUIDES.length; c++) cgn.push(CGUIDES[c][0]);) Tj ET
+BT /F1 6.5 Tf 24 632 Td (    r = row(p5); lab(r, "Teinte", 90); dropIdx(r, "rtCol", cgn, 130); lab(r, "Force %", 50); slider(r, "rtColOpa", 5, 60, 90);) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (    r = row(p5); btn(r, "Ajouter le color guide", 200, "rtcolor", "primary");) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (    heading(p5, "Zones (sélectionne d'abord la zone)");) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (    r = row(p5); btn(r, "Yeux", 84, "rteyes"); btn(r, "Dents", 84, "rtteeth"); btn(r, "Sourcils", 84, "rtbrows"); btn(r, "Cheveux", 84, "rthair") Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (  ); btn(r, "Vêtements", 84, "rtcloth");) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (    r = row(p5); lab(r, "Make-up", 60); dropIdx(r, "rtMkCol", palLabels(), 100); lab(r, "Force", 40); slider(r, "rtMkOpa", 5, 80, 90); btn(r, "A) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (  ppliquer", 80, "rtmakeup");) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (    r = row(p5); btn(r, "Dupliquer le calque", 140, "rtdup"); btn(r, "Désélectionner", 130, "rtdesel");) Tj ET
+BT /F1 6.5 Tf 24 567 Td () Tj ET
+BT /F1 6.5 Tf 24 558.875 Td (    // ======== PAGE 6 : EXPORT ========) Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (    var p6 = pages[6];) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (    heading(p6, "Exporter le document actif");) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (    r = row(p6); lab(r, "Format", 90); dropIdx(r, "expFmt", EXP_FMT, 90); lab(r, "Largeur", 50);) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (    var wl = [], w; for (w = 0; w < EXP_W.length; w++) wl.push(EXP_W[w][0]);) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td (    dropIdx(r, "expW", wl, 150);) Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (    r = row(p6); lab(r, "Qualité JPG %", 90); slider(r, "expQ", 40, 100, 250);) Tj ET
+BT /F1 6.5 Tf 24 502 Td (    r = row(p6); lab(r, "Dossier", 90);) Tj ET
+BT /F1 6.5 Tf 24 493.875 Td (    var de = edit(r, "expDir", 250);) Tj ET
+BT /F1 6.5 Tf 24 485.75 Td (    var bb = r.add("button", undefined, "...");) Tj ET
+BT /F1 6.5 Tf 24 477.625 Td (    bb.preferredSize = [40, 26]; styleBtn(bb, "sec");) Tj ET
+BT /F1 6.5 Tf 24 469.5 Td (    bb.onClick = function () { var f = Folder.selectDialog("Dossier d'export"); if (f) de.text = f.fsName; };) Tj ET
+BT /F1 6.5 Tf 24 461.375 Td (    note(p6, "(vide = dossier du document, sinon Bureau\\AfficheExpress)");) Tj ET
+BT /F1 6.5 Tf 24 453.25 Td (    r = row(p6); btn(r, "Exporter", 130, "doexport", "primary"); btn(r, "Pack réseaux (3 fichiers)", 190, "pack"); btn(r, "Ouvrir dossier", 120,) Tj ET
+BT /F1 6.5 Tf 24 445.125 Td (   "opendir");) Tj ET
+BT /F1 6.5 Tf 24 437 Td () Tj ET
+BT /F1 6.5 Tf 24 428.875 Td (    // ======== PAGE 7 : REGLAGES ========) Tj ET
+BT /F1 6.5 Tf 24 420.75 Td (    var p7 = pages[7];) Tj ET
+BT /F1 6.5 Tf 24 412.625 Td (    heading(p7, "Favoris (styles enregistrés)");) Tj ET
+BT /F1 6.5 Tf 24 404.5 Td (    var lb = p7.add("listbox", undefined, []);) Tj ET
+BT /F1 6.5 Tf 24 396.375 Td (    lb.preferredSize = [440, 110];) Tj ET
+BT /F1 6.5 Tf 24 388.25 Td (    for (i = 0; i < STATE.favs.length; i++) lb.add("item", STATE.favs[i].n);) Tj ET
+BT /F1 6.5 Tf 24 380.125 Td (    if (STATE.favSel >= 0 && STATE.favSel < STATE.favs.length) lb.selection = STATE.favSel;) Tj ET
+BT /F1 6.5 Tf 24 372 Td (    CTRL.favSel = { t: "list", c: lb };) Tj ET
+BT /F1 6.5 Tf 24 363.875 Td (    r = row(p7); lab(r, "Nom", 40); edit(r, "favName", 220); btn(r, "Enregistrer", 100, "favsave", "primary");) Tj ET
+BT /F1 6.5 Tf 24 355.75 Td (    r = row(p7); btn(r, "Appliquer", 110, "favapply"); btn(r, "Supprimer", 110, "favdel");) Tj ET
+BT /F1 6.5 Tf 24 347.625 Td (    heading(p7, "Couleur personnalisée");) Tj ET
+BT /F1 6.5 Tf 24 339.5 Td (    r = row(p7); lab(r, "Hex (#...)", 90); edit(r, "customHex", 100); lab(r, "→ choisir « Perso (hex) » dans les listes de couleurs");) Tj ET
+BT /F1 6.5 Tf 24 331.375 Td (    heading(p7, "Divers");) Tj ET
+BT /F1 6.5 Tf 24 323.25 Td (    r = row(p7); btn(r, "Réinitialiser tout", 150, "reset");) Tj ET
+BT /F1 6.5 Tf 24 315.125 Td (    note(p7, "Config : " + CFG_FILE.fsName);) Tj ET
+BT /F1 6.5 Tf 24 307 Td () Tj ET
+BT /F1 6.5 Tf 24 298.875 Td (    // ---- pied de fenetre ----) Tj ET
+BT /F1 6.5 Tf 24 290.75 Td (    var foot = row(win);) Tj ET
+BT /F1 6.5 Tf 24 282.625 Td (    statusCtl = foot.add("statictext", undefined, STATE.status, { truncate: "end" });) Tj ET
+BT /F1 6.5 Tf 24 274.5 Td (    statusCtl.preferredSize = [380, 20];) Tj ET
+BT /F1 6.5 Tf 24 266.375 Td (    setFG(statusCtl, C_ACC);) Tj ET
+BT /F1 6.5 Tf 24 258.25 Td (    var cl = foot.add("button", undefined, "Fermer");) Tj ET
+endstream
+endobj
+31 0 obj
+<< /Length 2200 >>
+stream
+BT /F1 6.5 Tf 24 753.875 Td (    cl.preferredSize = [70, 26];) Tj ET
+BT /F1 6.5 Tf 24 745.75 Td (    styleBtn(cl, "sec");) Tj ET
+BT /F1 6.5 Tf 24 737.625 Td (    cl.onClick = function () { win.close(); };) Tj ET
+BT /F1 6.5 Tf 24 729.5 Td () Tj ET
+BT /F1 6.5 Tf 24 721.375 Td (    win.onClose = function () {) Tj ET
+BT /F1 6.5 Tf 24 713.25 Td (        try { STATE.winX = win.location[0]; STATE.winY = win.location[1]; } catch (e) {}) Tj ET
+BT /F1 6.5 Tf 24 705.125 Td (        readState();) Tj ET
+BT /F1 6.5 Tf 24 697 Td (        saveCfg();) Tj ET
+BT /F1 6.5 Tf 24 688.875 Td (        try { G.AfficheExpressWin = null; } catch (e2) {}) Tj ET
+BT /F1 6.5 Tf 24 680.75 Td (    };) Tj ET
+BT /F1 6.5 Tf 24 672.625 Td (    return win;) Tj ET
+BT /F1 6.5 Tf 24 664.5 Td (}) Tj ET
+BT /F1 6.5 Tf 24 656.375 Td () Tj ET
+BT /F1 6.5 Tf 24 648.25 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 640.125 Td (//  PROGRAMME PRINCIPAL) Tj ET
+BT /F1 6.5 Tf 24 632 Td (// ---------------------------------------------------------------) Tj ET
+BT /F1 6.5 Tf 24 623.875 Td (loadFonts();) Tj ET
+BT /F1 6.5 Tf 24 615.75 Td (var saved = loadCfg();) Tj ET
+BT /F1 6.5 Tf 24 607.625 Td (if (saved) { var kk; for (kk in saved) STATE[kk] = saved[kk]; }) Tj ET
+BT /F1 6.5 Tf 24 599.5 Td (if (typeof STATE.customFonts != "object" || STATE.customFonts == null) STATE.customFonts = [];) Tj ET
+BT /F1 6.5 Tf 24 591.375 Td (if (typeof STATE.favs != "object" || STATE.favs == null) STATE.favs = [];) Tj ET
+BT /F1 6.5 Tf 24 583.25 Td (if (STATE.tab > 7 || STATE.tab < 0) STATE.tab = 0;) Tj ET
+BT /F1 6.5 Tf 24 575.125 Td (initFontDefaults();) Tj ET
+BT /F1 6.5 Tf 24 567 Td (STATE.status = "Prêt. Palette persistante : elle reste ouverte pendant que tu travailles.";) Tj ET
+BT /F1 6.5 Tf 24 558.875 Td () Tj ET
+BT /F1 6.5 Tf 24 550.75 Td (buildUI();) Tj ET
+BT /F1 6.5 Tf 24 542.625 Td (if (STATE.winX != null && STATE.winY != null) { try { win.location = [STATE.winX, STATE.winY]; } catch (e1) {} }) Tj ET
+BT /F1 6.5 Tf 24 534.5 Td (G.AfficheExpressWin = win;) Tj ET
+BT /F1 6.5 Tf 24 526.375 Td (win.show();) Tj ET
+BT /F1 6.5 Tf 24 518.25 Td () Tj ET
+BT /F1 6.5 Tf 24 510.125 Td (})();) Tj ET
+endstream
+endobj
+32 0 obj
+<< /Type /Catalog /Pages 33 0 R >>
+endobj
+33 0 obj
+<< /Type /Pages /Count 31 /Kids [1 0 R 2 0 R 3 0 R 4 0 R 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R ]>>
+endobj
+34 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier /Encoding /WinAnsiEncoding >>
+endobj
+xref
+0 35
+0000000000 65535 f 
+0000000009 00000 n 
+0000005044 00000 n 
+0000011571 00000 n 
+0000016230 00000 n 
+0000020756 00000 n 
+0000025743 00000 n 
+0000030245 00000 n 
+0000035407 00000 n 
+0000039935 00000 n 
+0000044556 00000 n 
+0000049404 00000 n 
+0000054218 00000 n 
+0000058985 00000 n 
+0000063919 00000 n 
+0000068892 00000 n 
+0000073318 00000 n 
+0000078339 00000 n 
+0000082965 00000 n 
+0000089197 00000 n 
+0000094571 00000 n 
+0000098896 00000 n 
+0000103701 00000 n 
+0000108247 00000 n 
+0000112598 00000 n 
+0000116803 00000 n 
+0000121730 00000 n 
+0000126465 00000 n 
+0000131223 00000 n 
+0000136913 00000 n 
+0000143670 00000 n 
+0000149755 00000 n 
+0000152007 00000 n 
+0000152058 00000 n 
+0000152319 00000 n 
+trailer
+<< /Size 35 /Root 32 0 R >>
+startxref
+152415
+%%EOF
